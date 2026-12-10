@@ -1,10 +1,11 @@
 {
   "name": "@voynich-x402/pipeguard-mcp-server",
-  "version": "0.2.0",
+  "version": "1.0.1",
   "description": "Zero-retention Model Context Protocol (MCP) server for parsing Peppol BIS 3.0, XRechnung, FatturaPA, and GIB UBL-TR e-invoices in volatile RAM.",
   "main": "index.js",
   "type": "module",
   "bin": {
+    "pipeguard-mcp-server": "index.js",
     "pipeguard-mcp": "index.js"
   },
   "scripts": {
@@ -25,5 +26,10 @@
   "license": "MIT",
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.0.0"
-  }
+  },
+  "files": [
+    "index.js",
+    "README.md",
+    "LICENSE"
+  ]
 }
