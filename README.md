@@ -1,5 +1,9 @@
 # PipeGuard MCP Server
 
+[![pipeguard-mcp-server MCP server – quality and maintenance score on Glama](https://glama.ai/mcp/servers/ajansblackgri-source/pipeguard-mcp-server/badges/card.svg)](https://glama.ai/mcp/servers/ajansblackgri-source/pipeguard-mcp-server)
+
+<a href="https://mcprush.com/to/pipeguard-mcp-server?ref=badge"><img width="380" height="200" src="https://mcprush.com/badge/pipeguard-mcp-server/card.svg" alt="PipeGuard MCP server" /></a>
+
 Standalone, zero-retention Model Context Protocol (MCP) server for parsing and validating e-invoice XML standards (**Peppol BIS Billing 3.0**, **OASIS UBL 2.1**, **Germany XRechnung 3.0**, **Italy FatturaPA**, **Turkey GIB UBL-TR 1.2**) and auditing domain **TLS/SPF/DMARC** posture directly in volatile RAM with zero disk persistence.
 
 No external API key or cloud account is required — all XML parsing, schema validation, and DNS/TLS checks execute locally inside the MCP server process.
