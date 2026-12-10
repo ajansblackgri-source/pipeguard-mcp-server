@@ -34,3 +34,9 @@ Add the following configuration to your `claude_desktop_config.json` or MCP clie
     }
   }
 }
+```
+
+## Links
+
+- **Website & Standards:** https://usepipeguard.com/standards
+- **API Endpoint:** https://api.usepipeguard.com
