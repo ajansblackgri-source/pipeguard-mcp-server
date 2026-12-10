@@ -1,42 +1,26 @@
 # PipeGuard MCP Server
 
-Zero-retention Model Context Protocol (MCP) server for parsing, validating, and auditing structured e-invoices (**Peppol BIS 3.0**, **XRechnung 3.0**, **FatturaPA**, **GIB UBL-TR 1.2**) and domain security postures in volatile RAM with **0ms disk storage**.
+Standalone, zero-retention Model Context Protocol (MCP) server for parsing and validating e-invoice XML standards (**Peppol BIS Billing 3.0**, **OASIS UBL 2.1**, **Germany XRechnung 3.0**, **Italy FatturaPA**, **Turkey GIB UBL-TR 1.2**) and auditing domain **TLS/SPF/DMARC** posture directly in volatile RAM with zero disk persistence.
 
-## Features
-
-- **Zero-Data-Retention Architecture:** Payloads are processed strictly in volatile memory (RAM) and purged immediately after response serialization.
-- **Multi-Standard E-Invoicing:** Deterministic XML-to-JSON conversion for OASIS UBL 2.1, Pan-European Peppol, German XRechnung, Italian SDI FatturaPA, and Turkish GIB UBL-TR 1.2.
-- **Automated Domain & SSL Audit:** Real-time DNS, SPF/DMARC, and TLS certificate validation tools for AI agents.
+No external API key or cloud account is required — all XML parsing, schema validation, and DNS/TLS checks execute locally inside the MCP server process.
 
 ## Available Tools
 
-| Tool Name | Description |
-| :--- | :--- |
-| `parse_ubl_invoice` | Parses Peppol BIS 3.0 / UBL 2.1 XML invoices into deterministic JSON in RAM. |
-| `validate_xrechnung` | Validates German B2B XRechnung 3.0 XML and extracts `Leitweg-ID`. |
-| `parse_gib_ubltr` | Extracts supplier, buyer, line items, and KDV totals from Turkish GIB UBL-TR 1.2 XML. |
-| `audit_domain_security` | Performs zero-retention DNS, DMARC, and SSL/TLS posture checks. |
+- **`parse_ubl_invoice`**: Parses Peppol BIS 3.0, OASIS UBL 2.1, and FatturaPA XML invoices into structured JSON (header, supplier, customer, tax totals, and line items).
+- **`validate_xrechnung`**: Validates German XRechnung 3.0 compliance (`CustomizationID`) and extracts mandatory `Leitweg-ID` (`cbc:BuyerReference`).
+- **`parse_gib_ubltr`**: Parses Turkish GIB e-Fatura / e-Arsiv UBL-TR 1.2 documents and validates ETTN `UUID` and `TR1.2` customization rules.
+- **`audit_domain_security`**: Performs live DNS `SPF`/`DMARC` and SSL/TLS certificate expiration checks for any target domain.
 
-## Claude Desktop / Cursor Configuration
+## Quick Start
 
-Add the following configuration to your `claude_desktop_config.json` or MCP client settings:
+### Run with Node.js / npx
 
 ```json
 {
   "mcpServers": {
     "pipeguard": {
       "command": "npx",
-      "args": ["-y", "@pipeguard/mcp-server"],
-      "env": {
-        "PIPEGUARD_API_KEY": "your_api_key_here",
-        "PIPEGUARD_API_URL": "[https://api.usepipeguard.com](https://api.usepipeguard.com)"
-      }
+      "args": ["-y", "github:ajansblackgri-source/pipeguard-mcp-server"]
     }
   }
 }
-```
-
-## Links
-
-- **Website & Standards:** https://usepipeguard.com/standards
-- **API Endpoint:** https://api.usepipeguard.com
