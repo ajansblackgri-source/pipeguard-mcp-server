@@ -17,14 +17,14 @@ No external API key or cloud account is required — all XML parsing, schema val
 
 ## Quick Start
 
-### Run with Node.js / npx
+### Run with npm / npx (Recommended)
 
 ```json
 {
   "mcpServers": {
     "pipeguard": {
       "command": "npx",
-      "args": ["-y", "github:ajansblackgri-source/pipeguard-mcp-server"]
+      "args": ["-y", "@voynich-x402/pipeguard-mcp-server"]
     }
   }
 }
