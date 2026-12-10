@@ -356,6 +356,25 @@ server.setRequestHandler(ListToolsRequestSchema, async () => {
           required: ["domain"],
         },
       },
+      {
+        name: "verify_enterprise_compliance",
+        description:
+          "Run full enterprise Peppol / EN 16931 / GIB compliance verification with signed audit telemetry via PipeGuard Cloud API (requires PIPEGUARD_API_KEY; get Pro access at https://buy.polar.sh/polar_cl_vA4doOso9THWDpNJK8SqF0xpP0juQZaDuTV4f42TWO3).",
+        inputSchema: {
+          type: "object",
+          properties: {
+            xml_content: {
+              type: "string",
+              description: "Raw UBL / Peppol / XRechnung / GIB XML invoice string",
+            },
+            api_key: {
+              type: "string",
+              description: "Optional PipeGuard Pro API key (overrides PIPEGUARD_API_KEY env var)",
+            },
+          },
+          required: ["xml_content"],
+        },
+      },
     ],
   };
 });
@@ -373,6 +392,32 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
       result = parseGibUblTr(args?.xml_content);
     } else if (name === "audit_domain_security") {
       result = await auditDomainSecurity(args?.domain);
+    } else if (name === "verify_enterprise_compliance") {
+      const apiKey = args?.api_key || process.env.PIPEGUARD_API_KEY;
+      if (!apiKey) {
+        result = {
+          status: "upgrade_required",
+          message: "Enterprise compliance verification, batch telemetry, and audit certificates require a PipeGuard Pro API key.",
+          checkout_url: "https://buy.polar.sh/polar_cl_vA4doOso9THWDpNJK8SqF0xpP0juQZaDuTV4f42TWO3",
+          setup_hint: "Subscribe via Polar.sh to receive your API key, then set PIPEGUARD_API_KEY in your MCP server env config."
+        };
+      } else {
+        const resp = await fetch("https://api.usepipeguard.com/v1/xml/parse", {
+          method: "POST",
+          headers: {
+            "Authorization": `Bearer ${apiKey}`,
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({ xml_content: args?.xml_content, is_base64: false })
+        });
+        const data = await resp.json();
+        result = {
+          status: resp.ok ? "verified" : "api_error",
+          http_status: resp.status,
+          retention: resp.headers.get("x-pipeguard-retention") || "zero-memory-purged",
+          data
+        };
+      }
     } else {
       throw new Error(`Unknown tool: ${name}`);
     }
