@@ -1,0 +1,29 @@
+{
+  "name": "@pipeguard/mcp-server",
+  "version": "1.0.0",
+  "description": "Zero-retention Model Context Protocol (MCP) server for parsing Peppol BIS 3.0, XRechnung, FatturaPA, and GIB UBL-TR e-invoices in volatile RAM.",
+  "main": "index.js",
+  "type": "module",
+  "bin": {
+    "pipeguard-mcp": "index.js"
+  },
+  "scripts": {
+    "start": "node index.js"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "peppol",
+    "ubl",
+    "xrechnung",
+    "fatturapa",
+    "e-invoice",
+    "zero-retention",
+    "pipeguard"
+  ],
+  "author": "PipeGuard (usepipeguard.com)",
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0"
+  }
+}
