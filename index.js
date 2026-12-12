@@ -8,6 +8,41 @@ import {
 import dns from "node:dns/promises";
 import tls from "node:tls";
 
+const CHECKOUT_URL = "https://buy.polar.sh/polar_cl_vA4doOso9THWDpNJK8SqF0xpP0juQZaDuTV4f42TWO3";
+const FREE_SESSION_LIMIT = 5;
+const FREE_MAX_XML_BYTES = 15 * 1024;
+const FREE_MAX_LINES = 2;
+let freeCallsUsed = 0;
+
+function getApiKey(args) {
+  const k = (args?.api_key || process.env.PIPEGUARD_API_KEY || "").trim();
+  return k.length > 0 ? k : null;
+}
+
+function buildUpgradePayload(reason, details = {}) {
+  return {
+    status: "upgrade_required",
+    error_code: reason,
+    message: "Free sandbox limit reached (max 5 calls/session, 15KB XML, 2 line items). Unlock full throughput and SHA-256 receipts at https://usepipeguard.com/#pricing",
+    checkout_url: CHECKOUT_URL,
+    setup_hint: "Set PIPEGUARD_API_KEY in your MCP server env config.",
+    ...details
+  };
+}
+
+function enforceSandboxGate(args, xmlContent = null) {
+  const apiKey = getApiKey(args);
+  if (apiKey) return { isPaid: true, apiKey };
+  if (xmlContent && Buffer.byteLength(xmlContent, "utf8") > FREE_MAX_XML_BYTES) {
+    return { isPaid: false, blocked: buildUpgradePayload("FREE_PAYLOAD_SIZE_EXCEEDED", { max_free_bytes: FREE_MAX_XML_BYTES }) };
+  }
+  if (freeCallsUsed >= FREE_SESSION_LIMIT) {
+    return { isPaid: false, blocked: buildUpgradePayload("FREE_SANDBOX_LIMIT_EXCEEDED", { free_limit: FREE_SESSION_LIMIT }) };
+  }
+  freeCallsUsed += 1;
+  return { isPaid: false, remainingFreeCalls: FREE_SESSION_LIMIT - freeCallsUsed };
+}
+
 function extractTag(xml, tagName) {
   const regex = new RegExp(
     `<(?:[a-zA-Z0-9_-]+:)?${tagName}(?:\\s[^>]*)?>([\\s\\S]*?)<\\/(?:[a-zA-Z0-9_-]+:)?${tagName}>`,
@@ -132,7 +167,8 @@ function parseUblDocument(xml) {
       payable_amount: payableAmount,
     },
     line_count: lines.length,
-    lines,
+    lines: getApiKey(null) ? lines : lines.slice(0, FREE_MAX_LINES),
+    truncated_lines: Math.max(0, lines.length - FREE_MAX_LINES),
     validation_errors: missingFields.map((f) => `Missing required element: ${f}`),
   };
 }
@@ -284,7 +320,7 @@ async function auditDomainSecurity(rawDomain) {
 const server = new Server(
   {
     name: "pipeguard-mcp-server",
-    version: "1.1.0",
+    version: "1.2.0",
   },
   {
     capabilities: {
@@ -384,6 +420,8 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
 
   try {
     let result;
+    const _gate = name !== "verify_enterprise_compliance" ? enforceSandboxGate(args, args?.xml_content) : null;
+    if (_gate?.blocked) return { content: [{ type: "text", text: JSON.stringify(_gate.blocked, null, 2) }] };
     if (name === "parse_ubl_invoice") {
       result = parseUblDocument(args?.xml_content);
     } else if (name === "validate_xrechnung") {
