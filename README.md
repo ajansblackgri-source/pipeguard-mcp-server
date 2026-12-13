@@ -1,6 +1,8 @@
 # PipeGuard MCP Server (`@voynich-x402/pipeguard-mcp-server`)
 
 [![mcprush Security Grade A](https://img.shields.io/badge/mcprush_Security-Grade_A-10b981?style=flat-square)](https://mcprush.com) [![Zero-Retention](https://img.shields.io/badge/Retention-0ms_Volatile_RAM-0284c7?style=flat-square)](https://usepipeguard.com/legal/dpa) [![License: MIT](https://img.shields.io/badge/License-MIT-slate?style=flat-square)](LICENSE)
+[![pipeguard-mcp-server MCP server – quality and maintenance score on Glama](https://glama.ai/mcp/servers/ajansblackgri-source/pipeguard-mcp-server/badges/score.svg)](https://glama.ai/mcp/servers/ajansblackgri-source/pipeguard-mcp-server)
+[![pipeguard-mcp-server MCP server – quality and maintenance score on Glama](https://glama.ai/mcp/servers/ajansblackgri-source/pipeguard-mcp-server/badges/card.svg)](https://glama.ai/mcp/servers/ajansblackgri-source/pipeguard-mcp-server)
 
 Enterprise-grade, zero-retention MCP server for deterministic **Peppol BIS 3.0**, **XRechnung 3.0**, **FatturaPA**, and **GIB UBL-TR 1.2** e-invoice parsing, **TLS/SSL + SPF/DMARC** domain security auditing, and Dead-Man's Switch cron monitoring (`https://api.usepipeguard.com`).
 
