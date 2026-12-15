@@ -1,0 +1,45 @@
+name: PipeGuard Gemini Autonomous Ops
+
+on:
+  schedule:
+    # Her 6 saatte bir sağlık + PR/dizin kontrolü; Pzt/Çar/Cum 06:00 UTC (09:00 TSİ) otomatik makale yayını
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+    inputs:
+      force_article:
+        description: "Şimdi yeni bir SEO teknik makalesi üret ve yayınla (true/false)"
+        required: false
+        default: "true"
+
+permissions:
+  contents: write
+
+jobs:
+  autonomous-loop:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run Gemini Autonomous Brain
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          DEVTO_API_KEY: ${{ secrets.DEVTO_API_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          FORCE_ARTICLE: ${{ github.event.inputs.force_article || 'false' }}
+        run: python ops/agent_brain.py
+
+      - name: Commit state, reports, and generated SEO articles
+        run: |
+          git config user.name "PipeGuard Gemini Agent"
+          git config user.email "ops@usepipeguard.com"
+          git add ops/ docs/blog/
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(ops): autonomous health check, state sync & SEO content update"
+            git push
+          fi
