@@ -22,6 +22,6 @@ Enterprise-grade, zero-retention MCP server for deterministic **Peppol BIS 3.0**
 - **Pro ($29/mo — 15,000 credits):** [Subscribe via Polar.sh](https://buy.polar.sh/polar_cl_vA4doOso9THWDpNJK8SqF0xpP0juQZaDuTV4f42TWO3)
 - **Agency ($69/mo — 75,000 credits):** [Subscribe via Polar.sh](https://buy.polar.sh/polar_cl_K30le4myfHz3k8BHQ6AmE4rYAfGyCXpVXTrW8276KGG)
 
-### udit_agent_payload (Zero-Retention AI Agent Firewall)
+### audit_agent_payload (Zero-Retention AI Agent Firewall)
 - **Mode:** ms-volatile-ram (never writes payloads to disk)
 - **Detects & Redacts:** Leaked API keys (AIza..., sk-..., ghp_..., AKIA...), JWTs, private keys, IBAN/email/card PII, and prompt/shell injection patterns prior to downstream tool calls.
