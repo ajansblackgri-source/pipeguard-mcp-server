@@ -1,0 +1,35 @@
+name: Opportunity Radar
+
+on:
+  schedule:
+    - cron: "0 8 * * *" # Her gun UTC 08:00 (TSI 11:00)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  models: read
+
+jobs:
+  radar-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Depoyu Indir
+        uses: actions/checkout@v4
+
+      - name: Python Kurulumu
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Opportunity Radar Calistir
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python ops/opportunity_radar.py
+
+      - name: Raporu Depoya Kaydet
+        run: |
+          git config user.name "jarvis-ops-bot"
+          git config user.email "ops@usepipeguard.com"
+          git add ops/opportunity_radar_report.md
+          git diff --cached --quiet || git commit -m "chore(ops): daily opportunity radar scan"
+          git push
