@@ -7,5 +7,6 @@
 - Well-Known x402: https://api.usepipeguard.com/.well-known/x402.json
 
 ## Available Paid Tools (x402-v2)
-- `pg_hackernews_cvs_s_mandatory_pres_3603` [defi-quant]: $0.05 USDC per call (Zero-Retention)
-- `pg_hackernews_openpilot_1_0_https_5534` [defi-quant]: $0.05 USDC per call (Zero-Retention)
+- `pg_hackernews_cvs_s_mandatory_pres_3603` [data-utility]: $0.01 USDC per call (Zero-Retention)
+- `pg_hackernews_openpilot_1_0_https_5534` [data-utility]: $0.01 USDC per call (Zero-Retention)
+- `pg_market_signal_zero_retention_f56b` [security-privacy]: $0.03 USDC per call (Zero-Retention)
