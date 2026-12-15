@@ -40,3 +40,21 @@ Aşağıda, canlı gündem sinyallerini inceliyor ve solo geliştirici tarafınd
 1. **Perplexity**: 8/10 (agent API'sini optimize eden bir MCP aracı olarak potansiyel yüksek)
 2. **Go Contributions**: 7/10 (LLM çağındaki Go dilinin katkılarını analiz eden bir MCP aracı olarak potansiyel orta)
 3. **Hypergraph Memory**: 9/10 (LLM kontekst mühendisliğini geliştiren bir MCP aracı olarak potansiyel yüksek)
+
+
+---
+
+## Radar Raporu (2026-12-15 19:04 UTC)
+- **PipeGuard MCP Durumu:** HTTP 200 | Aktif (3832 bayt)
+
+> Not: GitHub Models kotasi veya yetkisi atlandi (<urlopen error [Errno -2] Name or service not known>); deterministik sinyal ozeti olusturuldu.
+
+### En Yuksek Skorlu B2B / MCP Sinyalleri
+1. **[Perplexity: The Browser in the Agent API](https://www.perplexity.ai/hub/blog/introducing-the-browser-in-the-agent-api)** — Skor: `66` | Etiketler: `agent, api`
+2. **[Skydive](https://openai.com/index/meet-skydive/)** — Skor: `1641` | Etiketler: `genel-trend`
+3. **[Researcher releases iOS zero-day after no response from Apple](https://github.com/lostfnm/hotd0g)** — Skor: `883` | Etiketler: `genel-trend`
+4. **[GPT-6.3 Astra is a beast at video creation and 3D modeling](https://simonwillison.net/2026/Dec/13/astra-is-a-beast/)** — Skor: `873` | Etiketler: `genel-trend`
+5. **[Technical Review at Oxide](https://rfd.shared.oxide.computer/rfd/0801)** — Skor: `485` | Etiketler: `genel-trend`
+6. **[Principles of Loop Engineering](https://jonathannen.com/principles-of-loop-engineering/)** — Skor: `430` | Etiketler: `genel-trend`
+7. **[Ask HN: How do I stop getting dumber](https://news.ycombinator.com/item?id=50906074)** — Skor: `299` | Etiketler: `genel-trend`
+8. **[How to get P-384 certificates from Let's Encrypt](https://sslboard.com/blog/p384-certificates-lets-encrypt.md/)** — Skor: `251` | Etiketler: `genel-trend`
