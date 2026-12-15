@@ -1,12 +1,13 @@
 {
   "published_slugs": [
-    "prevent-llm-tax-hallucinations-peppol-ubl-mcp"
+    "prevent-llm-tax-hallucinations-peppol-ubl-mcp",
+    "xxe-protection-zero-retention-ram-only-mcp-architecture"
   ],
   "last_health_check": {
     "endpoint": "https://api.usepipeguard.com/mcp",
-    "checked_at": "2026-12-15T10:05:53.994281+00:00",
+    "checked_at": "2026-12-15T10:20:35.786830+00:00",
     "tools_list_status": 200,
-    "latency_ms": 437.2,
+    "latency_ms": 445.4,
     "retention_header": "n/a",
     "tools_list_ok": true,
     "dmarc_pass": false,
