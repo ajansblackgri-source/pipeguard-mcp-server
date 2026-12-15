@@ -1,0 +1,14 @@
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      PIPEGUARD_API_KEY:
+        type: string
+        description: Optional PipeGuard Bearer API key for unlimited cloud quota.
+  commandFunction: |-
+    (config) => ({
+      command: 'npx',
+      args: ['-y', 'pipeguard-mcp-server'],
+      env: config.PIPEGUARD_API_KEY ? { PIPEGUARD_API_KEY: config.PIPEGUARD_API_KEY } : {}
+    })

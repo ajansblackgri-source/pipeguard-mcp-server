@@ -1,0 +1,6 @@
+{
+  "$schema": "https://glama.ai/mcp/schemas/server.json",
+  "maintainers": ["ajansblackgri-source"],
+  "url": "https://api.usepipeguard.com/mcp",
+  "discovery": "https://api.usepipeguard.com/.well-known/mcp.json"
+}
