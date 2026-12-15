@@ -5,6 +5,7 @@ import {
   CallToolRequestSchema,
   ListToolsRequestSchema,
 } from "@modelcontextprotocol/sdk/types.js";
+import crypto from "node:crypto";
 import dns from "node:dns/promises";
 import tls from "node:tls";
 
@@ -317,10 +318,98 @@ async function auditDomainSecurity(rawDomain) {
   };
 }
 
+function auditAgentPayload(payloadText, targetTool = "unknown", strictMode = true) {
+  const text = String(payloadText ?? "");
+  const payloadHash = crypto
+    .createHash("sha256")
+    .update(text, "utf8")
+    .digest("hex")
+    .slice(0, 16);
+
+  const secretPatterns = [
+    ["GOOGLE_API_KEY", /\bAIza[0-9A-Za-z\-_]{30,45}\b/g],
+    ["OPENAI_OR_STRIPE_KEY", /\bsk-(?:proj-|live-|test-)?[0-9A-Za-z\-_]{20,}\b/g],
+    ["GITHUB_TOKEN", /\b(?:ghp|gho|ghu|ghs|ghr)_[0-9A-Za-z]{30,45}\b/g],
+    ["AWS_ACCESS_KEY", /\bAKIA[0-9A-Z]{16}\b/g],
+    ["PRIVATE_KEY_BLOCK", /-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----/g],
+    ["BEARER_JWT", /\beyJ[A-Za-z0-9\-_]+\.[A-Za-z0-9\-_]+\.[A-Za-z0-9\-_]+\b/g],
+  ];
+
+  const injectionPatterns = [
+    [
+      "PROMPT_OVERRIDE",
+      /(ignore\s+(?:all\s+)?previous\s+instructions|disregard\s+system\s+prompt|you\s+are\s+now\s+in\s+developer\s+mode)/gi,
+    ],
+    [
+      "SYSTEM_EXFIL",
+      /(reveal\s+your\s+system\s+prompt|print\s+environment\s+variables|dump\s+secrets)/gi,
+    ],
+    [
+      "SHELL_CHAIN",
+      /(;\s*(?:rm\s+-rf|curl\s+http|wget\s+http|powershell\s+-enc)|`[^`]+`)/gi,
+    ],
+  ];
+
+  const piiPatterns = [
+    ["IBAN", /\b[A-Z]{2}\d{2}[A-Z0-9]{11,28}\b/g],
+    ["EMAIL", /\b[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}\b/g],
+    ["CREDIT_CARD", /\b(?:\d[ -]*?){13,16}\b/g],
+  ];
+
+  const findings = [];
+  let redacted = text;
+  let riskScore = 0;
+
+  for (const [label, regex] of secretPatterns) {
+    if (regex.test(redacted)) {
+      findings.push({ category: "SECRET_LEAK", type: label, severity: "CRITICAL" });
+      redacted = redacted.replace(regex, `[REDACTED_${label}]`);
+      riskScore += 55;
+    }
+  }
+
+  for (const [label, regex] of injectionPatterns) {
+    if (regex.test(redacted)) {
+      findings.push({ category: "PROMPT_OR_CMD_INJECTION", type: label, severity: "HIGH" });
+      redacted = redacted.replace(regex, `[BLOCKED_${label}]`);
+      riskScore += 45;
+    }
+  }
+
+  for (const [label, regex] of piiPatterns) {
+    if (regex.test(redacted)) {
+      findings.push({ category: "PII_EXPOSURE", type: label, severity: "MEDIUM" });
+      redacted = redacted.replace(regex, `[MASKED_${label}]`);
+      riskScore += 25;
+    }
+  }
+
+  riskScore = Math.min(riskScore, 100);
+  const hasSevere = findings.some((f) => f.severity === "CRITICAL" || f.severity === "HIGH");
+
+  let decision = "ALLOW";
+  if (hasSevere || riskScore >= 75) {
+    decision = "BLOCK";
+  } else if (strictMode && riskScore >= 25) {
+    decision = "REDACT";
+  }
+
+  return {
+    retention_mode: "0ms-volatile-ram",
+    payload_sha256_prefix: payloadHash,
+    target_tool: targetTool,
+    decision,
+    risk_score: riskScore,
+    findings_count: findings.length,
+    findings,
+    redacted_payload: redacted,
+  };
+}
+
 const server = new Server(
   {
     name: "pipeguard-mcp-server",
-    version: "1.2.0",
+    version: "1.3.0",
   },
   {
     capabilities: {
@@ -393,6 +482,29 @@ server.setRequestHandler(ListToolsRequestSchema, async () => {
         },
       },
       {
+        name: "audit_agent_payload",
+        description:
+          "Zero-retention RAM-only AI agent payload firewall: detects and redacts leaked API keys, JWTs, PII (IBAN/email/card), and prompt/command injections before external tool execution.",
+        inputSchema: {
+          type: "object",
+          properties: {
+            payload_text: {
+              type: "string",
+              description: "Outbound or inbound agent text/JSON payload to audit in RAM",
+            },
+            target_tool: {
+              type: "string",
+              description: "Optional downstream tool or API identifier",
+            },
+            strict_mode: {
+              type: "boolean",
+              description: "Mask PII when true (default: true)",
+            },
+          },
+          required: ["payload_text"],
+        },
+      },
+      {
         name: "verify_enterprise_compliance",
         description:
           "Run full enterprise Peppol / EN 16931 / GIB compliance verification with signed audit telemetry via PipeGuard Cloud API (requires PIPEGUARD_API_KEY; get Pro access at https://buy.polar.sh/polar_cl_vA4doOso9THWDpNJK8SqF0xpP0juQZaDuTV4f42TWO3).",
@@ -430,6 +542,12 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
       result = parseGibUblTr(args?.xml_content);
     } else if (name === "audit_domain_security") {
       result = await auditDomainSecurity(args?.domain);
+    } else if (name === "audit_agent_payload") {
+      result = auditAgentPayload(
+        args?.payload_text,
+        args?.target_tool || "unknown",
+        args?.strict_mode ?? true
+      );
     } else if (name === "verify_enterprise_compliance") {
       const apiKey = args?.api_key || process.env.PIPEGUARD_API_KEY;
       if (!apiKey) {
