@@ -1,5 +1,5 @@
 {
-  "name": "@voynich-x402/pipeguard-mcp-server",
+  "name": "pipeguard-mcp-server",
   "version": "1.3.0",
   "description": "Zero-retention Model Context Protocol (MCP) server for parsing Peppol BIS 3.0, XRechnung, FatturaPA, and GIB UBL-TR e-invoices in volatile RAM.",
   "main": "index.js",
