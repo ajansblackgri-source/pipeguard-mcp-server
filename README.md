@@ -1,27 +1,35 @@
-# PipeGuard MCP Server (`@voynich-x402/pipeguard-mcp-server`)
+# PipeGuard Autonomous Zero-Retention MCP & x402 Server
 
-[![mcprush Security Grade A](https://img.shields.io/badge/mcprush_Security-Grade_A-10b981?style=flat-square)](https://mcprush.com) [![Zero-Retention](https://img.shields.io/badge/Retention-0ms_Volatile_RAM-0284c7?style=flat-square)](https://usepipeguard.com/legal/dpa) [![License: MIT](https://img.shields.io/badge/License-MIT-slate?style=flat-square)](LICENSE)
-[![pipeguard-mcp-server MCP server – quality and maintenance score on Glama](https://glama.ai/mcp/servers/ajansblackgri-source/pipeguard-mcp-server/badges/score.svg)](https://glama.ai/mcp/servers/ajansblackgri-source/pipeguard-mcp-server)
-[![pipeguard-mcp-server MCP server – quality and maintenance score on Glama](https://glama.ai/mcp/servers/ajansblackgri-source/pipeguard-mcp-server/badges/card.svg)](https://glama.ai/mcp/servers/ajansblackgri-source/pipeguard-mcp-server)
+![x402-v2](https://img.shields.io/badge/Protocol-x402--v2-0052FF?style=flat-square) ![Base USDC](https://img.shields.io/badge/Network-Base_Mainnet_USDC-0052FF?style=flat-square) ![Solana USDC](https://img.shields.io/badge/Network-Solana_Mainnet_USDC-14F195?style=flat-square) ![Zero Retention](https://img.shields.io/badge/Storage-RAM--Only_Zero--Retention-10B981?style=flat-square)
 
-Enterprise-grade, zero-retention MCP server for deterministic **Peppol BIS 3.0**, **XRechnung 3.0**, **FatturaPA**, and **GIB UBL-TR 1.2** e-invoice parsing, **TLS/SSL + SPF/DMARC** domain security auditing, and Dead-Man's Switch cron monitoring (`https://api.usepipeguard.com`).
+Autonomous, zero-retention (RAM-only, 0ms disk storage) Model Context Protocol (MCP) server offering real-time security auditing, multi-chain EVM/Solana telemetry, and UBL 2.1 / Peppol XML compliance tools via multi-chain USDC micropayments.
 
-## Compliance & Zero-Retention Architecture
-- **Volatile RAM-Only Processing (0ms Disk Persistence):** Payloads are parsed strictly in RAM and purged immediately (`X-PipeGuard-Retention: zero-memory-purged`).
-- **Regulatory Alignment:** GDPR (Art. 28 DPA), KVKK, and EU Data Act (`/legal/dpa`, `/legal/tos`, `/v1/export`).
-- **Cryptographic Receipts:** Verified calls return a deterministic `receipt_sha256` hash.
+## Live Discovery Endpoints
+- **MCP JSON-RPC Endpoint:** `https://api.usepipeguard.com/mcp`
+- **x402 v2 Live Catalog:** `https://api.usepipeguard.com/x402/catalog.json`
+- **Well-Known Discovery:** `https://api.usepipeguard.com/.well-known/x402.json`
+- **LLM / Agent Index:** `https://api.usepipeguard.com/llms.txt`
+- **Last Updated (UTC):** `2026-12-15T22:43:27Z`
 
-## Quick Start
+## Quick MCP Client Configuration
 ```json
-{"mcpServers":{"pipeguard":{"command":"npx","args":["-y","@voynich-x402/pipeguard-mcp-server"],"env":{"PIPEGUARD_API_KEY":""}}}}
+{
+  "mcpServers": {
+    "pipeguard-x402": {
+      "url": "[https://api.usepipeguard.com/mcp](https://api.usepipeguard.com/mcp)"
+    }
+  }
+}
 ```
 
-## Pricing & Sandbox Limits
-- **Free Sandbox (No API Key):** Up to **5 calls/session**, **15 KB max XML**, and **first 2 invoice line items**.
-- **Starter ($12/mo — 2,500 credits):** [Subscribe via Polar.sh](https://buy.polar.sh/polar_cl_bAf6AqshDG55rh79NS4JkkAjyZNO8Qx67CevM3dwHnV)
-- **Pro ($29/mo — 15,000 credits):** [Subscribe via Polar.sh](https://buy.polar.sh/polar_cl_vA4doOso9THWDpNJK8SqF0xpP0juQZaDuTV4f42TWO3)
-- **Agency ($69/mo — 75,000 credits):** [Subscribe via Polar.sh](https://buy.polar.sh/polar_cl_K30le4myfHz3k8BHQ6AmE4rYAfGyCXpVXTrW8276KGG)
+## Live Paid Tools Catalog
+| Tool Name | Category | Price (USDC) | Networks | Retention |
+| :--- | :--- | :--- | :--- | :--- |
+| `pg_hackernews_cvs_s_mandatory_pres_3603` | `data-utility` | `$0.01 USDC` | Base + Solana | RAM-Only |
+| `pg_hackernews_openpilot_1_0_https_5534` | `data-utility` | `$0.01 USDC` | Base + Solana | RAM-Only |
+| `pg_market_signal_multi_chain_ba_dc40` | `defi-quant` | `$0.05 USDC` | Base + Solana | RAM-Only |
+| `pg_market_signal_zero_retention_7ad7` | `compliance-xml` | `$0.03 USDC` | Base + Solana | RAM-Only |
+| `pg_market_signal_zero_retention_f56b` | `security-privacy` | `$0.03 USDC` | Base + Solana | RAM-Only |
 
-### audit_agent_payload (Zero-Retention AI Agent Firewall)
-- **Mode:** ms-volatile-ram (never writes payloads to disk)
-- **Detects & Redacts:** Leaked API keys (AIza..., sk-..., ghp_..., AKIA...), JWTs, private keys, IBAN/email/card PII, and prompt/shell injection patterns prior to downstream tool calls.
+## Payment Flow (HTTP 402)
+Calling any `pg_*` tool without payment returns a standard `HTTP 402 Payment Required` JSON invoice specifying Base (`eip155:8453`) and Solana USDC recipient addresses. Pass the confirmed transaction hash via the `X-PAYMENT` HTTP header or `_x402_tx` tool argument.
