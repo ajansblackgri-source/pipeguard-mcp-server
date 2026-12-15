@@ -12,4 +12,5 @@
 - `pg_market_signal_multi_chain_ba_dc40` [defi-quant]: $0.05 USDC per call (Zero-Retention)
 - `pg_market_signal_zero_retention_51d6` [security-privacy]: $0.03 USDC per call (Zero-Retention)
 - `pg_market_signal_zero_retention_7ad7` [compliance-xml]: $0.03 USDC per call (Zero-Retention)
+- `pg_market_signal_zero_retention_c2d3` [security-privacy]: $0.03 USDC per call (Zero-Retention)
 - `pg_market_signal_zero_retention_f56b` [security-privacy]: $0.03 USDC per call (Zero-Retention)
