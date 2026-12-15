@@ -1,0 +1,27 @@
+{
+  "published_slugs": [
+    "prevent-llm-tax-hallucinations-peppol-ubl-mcp"
+  ],
+  "last_health_check": {
+    "endpoint": "https://api.usepipeguard.com/mcp",
+    "checked_at": "2026-12-15T10:05:53.994281+00:00",
+    "tools_list_status": 200,
+    "latency_ms": 437.2,
+    "retention_header": "n/a",
+    "tools_list_ok": true,
+    "dmarc_pass": false,
+    "domain_audit_ok": true
+  },
+  "last_pr_status": {
+    "pr_number": 22885,
+    "state": "open",
+    "merged": false,
+    "mergeable_state": "clean",
+    "comments": 1
+  },
+  "last_article_date": "2026-12-15",
+  "notes": [
+    "Update usepipeguard.com _dmarc TXT record to v=DMARC1; p=quarantine; pct=100",
+    "Submit 3rd n8n template (pipeguard-domain-tls-spf-dmarc-audit.json) using open slot"
+  ]
+}
