@@ -2,15 +2,20 @@ name: Opportunity Radar
 
 on:
   schedule:
-    - cron: "0 8 * * *" # Her gun UTC 08:00 (TSI 11:00)
+    - cron: "0 8 * * *"
   workflow_dispatch:
+  push:
+    paths:
+      - "src/**"
+      - "tests/**"
+      - "ops/**"
 
 permissions:
   contents: write
   models: read
 
 jobs:
-  radar-scan:
+  autonomous-gate-and-radar:
     runs-on: ubuntu-latest
     steps:
       - name: Depoyu Indir
@@ -21,9 +26,14 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Otonom Guvenlik ve Birim Test Kapisi
+        run: python ops/autonomous_gate.py
+
       - name: Opportunity Radar Calistir
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python ops/opportunity_radar.py
 
       - name: Raporu Depoya Kaydet

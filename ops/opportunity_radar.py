@@ -191,6 +191,28 @@ def generate_brief(signals: list[dict], mcp_status: str) -> str:
     return "\n".join(lines)
 
 
+
+def send_telegram_summary(title: str, body: str) -> None:
+    token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+    chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
+    if not token or not chat_id:
+        print("[BILGI] TELEGRAM_BOT_TOKEN veya TELEGRAM_CHAT_ID tanimli degil; bildirim atlandi.")
+        return
+    text = f"*{title}*\n\n{body[:3600]}"
+    url = f"https://api.telegram.org/bot{token}/sendMessage"
+    payload = json.dumps({
+        "chat_id": chat_id,
+        "text": text,
+        "disable_web_page_preview": True
+    }).encode("utf-8")
+    req = urllib.request.Request(url, data=payload, headers={"Content-Type": "application/json"}, method="POST")
+    try:
+        with urllib.request.urlopen(req, timeout=12) as r:
+            if r.status == 200:
+                print("[OK] Telegram bildirimi basariyla gonderildi.")
+    except Exception as e:
+        print(f"[UYARI] Telegram bildirimi gonderilemedi: {e}")
+
 def main() -> None:
     os.makedirs("ops", exist_ok=True)
     now_utc = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
@@ -211,6 +233,7 @@ def main() -> None:
         f.write(entry)
 
     print(f"[OK] {REPORT_PATH} guncellendi.")
+    send_telegram_summary(f'PipeGuard Cloud Radar ({now_utc})', brief)
 
 
 if __name__ == "__main__":
