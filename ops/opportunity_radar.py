@@ -2,11 +2,17 @@ import datetime
 import json
 import os
 import urllib.error
+import urllib.parse
 import urllib.request
 
 GITHUB_TOKEN = os.environ.get("GITHUB_TOKEN", "").strip()
 PIPEGUARD_MCP_URL = "https://api.usepipeguard.com/mcp"
 REPORT_PATH = os.path.join("ops", "opportunity_radar_report.md")
+
+KEYWORDS = (
+    "mcp", "agent", "api", "invoice", "xml", "peppol", "security",
+    "compliance", "saas", "b2b", "audit", "payment", "x402", "dmarc"
+)
 
 
 def check_pipeguard_health() -> str:
@@ -22,7 +28,7 @@ def check_pipeguard_health() -> str:
         headers={
             "Content-Type": "application/json",
             "Accept": "application/json, text/event-stream",
-            "User-Agent": "PipeGuard-OpportunityRadar/1.0"
+            "User-Agent": "PipeGuard-OpportunityRadar/2.0"
         },
         method="POST"
     )
@@ -36,50 +42,122 @@ def check_pipeguard_health() -> str:
         return f"Hata: {e}"
 
 
-def fetch_signals(limit: int = 30) -> list[dict]:
-    url = "https://hacker-news.firebaseio.com/v0/topstories.json"
-    with urllib.request.urlopen(url, timeout=15) as resp:
-        ids = json.loads(resp.read().decode("utf-8"))[:limit]
+def fetch_hn_signals(limit: int = 20) -> list[dict]:
+    items = []
+    try:
+        url = "https://hacker-news.firebaseio.com/v0/topstories.json"
+        with urllib.request.urlopen(url, timeout=12) as resp:
+            ids = json.loads(resp.read().decode("utf-8"))[:limit]
+        for sid in ids:
+            try:
+                with urllib.request.urlopen(f"https://hacker-news.firebaseio.com/v0/item/{sid}.json", timeout=6) as r:
+                    d = json.loads(r.read().decode("utf-8"))
+                    if not d or not d.get("title"):
+                        continue
+                    title = d["title"]
+                    score = d.get("score", 0)
+                    rel = sum(1 for k in KEYWORDS if k in title.lower())
+                    items.append({
+                        "source": "HackerNews",
+                        "title": title,
+                        "metric": f"{score}p",
+                        "relevance": rel,
+                        "url": d.get("url", f"https://news.ycombinator.com/item?id={sid}")
+                    })
+            except Exception:
+                continue
+    except Exception:
+        pass
+    return items
 
-    keywords = (
-        "mcp", "agent", "api", "invoice", "xml", "peppol", "security",
-        "compliance", "saas", "b2b", "audit", "payment", "x402", "dmarc"
-    )
-    results = []
-    for sid in ids:
-        try:
-            with urllib.request.urlopen(f"https://hacker-news.firebaseio.com/v0/item/{sid}.json", timeout=8) as r:
-                d = json.loads(r.read().decode("utf-8"))
-                if not d or not d.get("title"):
-                    continue
-                title = d["title"]
-                score = d.get("score", 0)
-                hits = [k for k in keywords if k in title.lower()]
-                results.append({
-                    "title": title,
-                    "score": score,
-                    "hits": hits,
-                    "url": d.get("url", f"https://news.ycombinator.com/item?id={sid}")
+
+def fetch_github_trending(days: int = 7, limit: int = 10) -> list[dict]:
+    items = []
+    since = (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(days=days)).strftime("%Y-%m-%d")
+    q = urllib.parse.quote(f"(mcp OR x402 OR agent-tool OR invoice-api OR compliance) created:>{since}")
+    url = f"https://api.github.com/search/repositories?q={q}&sort=stars&order=desc&per_page={limit}"
+    headers = {
+        "Accept": "application/vnd.github+json",
+        "User-Agent": "PipeGuard-OpportunityRadar/2.0"
+    }
+    if GITHUB_TOKEN:
+        headers["Authorization"] = f"Bearer {GITHUB_TOKEN}"
+    req = urllib.request.Request(url, headers=headers)
+    try:
+        with urllib.request.urlopen(req, timeout=12) as r:
+            data = json.loads(r.read().decode("utf-8"))
+            for repo in data.get("items", []):
+                name = repo.get("full_name", "")
+                desc = repo.get("description") or "Aciklama yok"
+                stars = repo.get("stargazers_count", 0)
+                text = f"{name}: {desc}"
+                rel = sum(1 for k in KEYWORDS if k in text.lower()) + 1
+                items.append({
+                    "source": "GitHub-Trending",
+                    "title": text[:160],
+                    "metric": f"{stars}★",
+                    "relevance": rel,
+                    "url": repo.get("html_url", "")
                 })
+    except Exception:
+        pass
+    return items
+
+
+def fetch_reddit_signals(limit_per_sub: int = 6) -> list[dict]:
+    items = []
+    for sub in ("microsaas", "SaaS", "mcp"):
+        url = f"https://www.reddit.com/r/{sub}/hot.json?limit={limit_per_sub}"
+        req = urllib.request.Request(
+            url,
+            headers={"User-Agent": "Mozilla/5.0 (compatible; PipeGuardRadar/2.0; +https://usepipeguard.com)"}
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=10) as r:
+                data = json.loads(r.read().decode("utf-8"))
+                for child in data.get("data", {}).get("children", []):
+                    post = child.get("data", {})
+                    if post.get("stickied"):
+                        continue
+                    title = post.get("title", "").strip()
+                    ups = post.get("ups", 0)
+                    comments = post.get("num_comments", 0)
+                    if not title:
+                        continue
+                    rel = sum(1 for k in KEYWORDS if k in title.lower()) + 1
+                    items.append({
+                        "source": f"Reddit/r/{sub}",
+                        "title": title[:160],
+                        "metric": f"{ups}↑/{comments}c",
+                        "relevance": rel,
+                        "url": f"https://www.reddit.com{post.get('permalink', '')}"
+                    })
         except Exception:
             continue
-    results.sort(key=lambda x: (len(x["hits"]), x["score"]), reverse=True)
-    return results[:12]
+    return items
+
+
+def gather_all_signals() -> list[dict]:
+    hn = fetch_hn_signals(limit=20)
+    gh = fetch_github_trending(days=7, limit=10)
+    rd = fetch_reddit_signals(limit_per_sub=6)
+    combined = gh[:5] + rd[:6] + sorted(hn, key=lambda x: x["relevance"], reverse=True)[:5]
+    return combined[:15]
 
 
 def generate_brief(signals: list[dict], mcp_status: str) -> str:
     compact = "\n".join(
-        f"- [{s['score']}p | {', '.join(s['hits']) or 'genel'}] {s['title']} ({s['url']})"
+        f"- [{s['source']} | {s['metric']}] {s['title']} ({s['url']})"
         for s in signals
     )
     if GITHUB_TOKEN:
         endpoint = "https://models.inference.ai.azure.com/chat/completions"
         prompt = (
             "Sen PipeGuard ve Voynich-Bayes MCP/x402 ekosisteminin kidemli B2B Micro-SaaS stratejistisin. "
-            "Asagidaki canli sinyalleri incele ve solo gelistirici tarafindan 48 saat icinde "
-            "zero-retention MCP araci veya x402 mikro-odeme API'si olarak yayina alinabilecek "
+            "Asagidaki Hacker News, GitHub Trending ve Reddit sinyallerini incele. Haber basliklarini kopyalamadan, "
+            "48 saat icinde zero-retention MCP araci veya x402 mikro-odeme API'si olarak yayina alinabilecek "
             "en iyi 3 somut B2B urun firsatini Turkce olarak raporla. "
-            "Her firsat icin: 1) Urun Adi & Deger Onerisi, 2) Hedef Musteri & Acil Problem, "
+            "Her firsat icin: 1) Urun Adi & Deger Onerisi, 2) Hedef B2B Musteri & Acil Problem, "
             "3) MCP Input -> Output & x402 Fiyat (USDC), 4) Uygulanabilirlik Skoru (1-10) basliklarini kullan.\n\n"
             f"PipeGuard MCP Durumu: {mcp_status}\n"
             f"Sinyaller:\n{compact}"
@@ -87,7 +165,7 @@ def generate_brief(signals: list[dict], mcp_status: str) -> str:
         payload = json.dumps({
             "model": "gpt-4o-mini",
             "messages": [{"role": "user", "content": prompt}],
-            "temperature": 0.3
+            "temperature": 0.35
         }).encode("utf-8")
         req = urllib.request.Request(
             endpoint,
@@ -103,14 +181,13 @@ def generate_brief(signals: list[dict], mcp_status: str) -> str:
                 data = json.loads(r.read().decode("utf-8"))
                 return data["choices"][0]["message"]["content"].strip()
         except Exception as e:
-            note = f"> Not: GitHub Models kotasi veya yetkisi atlandi ({e}); deterministik sinyal ozeti olusturuldu.\n\n"
+            note = f"> Not: GitHub Models kotasi veya yetkisi atlandi ({e}); coklu kaynak ozeti olusturuldu.\n\n"
     else:
         note = ""
 
-    lines = [note + "### En Yuksek Skorlu B2B / MCP Sinyalleri"]
-    for idx, s in enumerate(signals[:8], 1):
-        tags = ", ".join(s["hits"]) if s["hits"] else "genel-trend"
-        lines.append(f"{idx}. **[{s['title']}]({s['url']})** — Skor: `{s['score']}` | Etiketler: `{tags}`")
+    lines = [note + "### Coklu Kaynak B2B / MCP Sinyalleri (HN + GitHub + Reddit)"]
+    for idx, s in enumerate(signals, 1):
+        lines.append(f"{idx}. `[{s['source']} | {s['metric']}]` **[{s['title']}]({s['url']})**")
     return "\n".join(lines)
 
 
@@ -118,7 +195,7 @@ def main() -> None:
     os.makedirs("ops", exist_ok=True)
     now_utc = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     mcp_status = check_pipeguard_health()
-    signals = fetch_signals(limit=30)
+    signals = gather_all_signals()
     brief = generate_brief(signals, mcp_status)
 
     if not os.path.exists(REPORT_PATH):
@@ -126,7 +203,7 @@ def main() -> None:
             f.write("# Otonom Micro-SaaS & MCP Opportunity Radar\n")
 
     entry = (
-        f"\n\n---\n\n## Radar Raporu ({now_utc})\n"
+        f"\n\n---\n\n## Radar Raporu ({now_utc}) | Kaynaklar: HN + GitHub + Reddit\n"
         f"- **PipeGuard MCP Durumu:** {mcp_status}\n\n"
         f"{brief}\n"
     )
