@@ -98,3 +98,23 @@ Aşağıda, canlı gündem sinyallerini inceliyor ve solo geliştirici tarafınd
 8. `[HackerNews | 93p]` **[Fibmalloc, the new fastest general-purpose memory allocator](https://github.com/rfgplk/fibmalloc)**
 9. `[HackerNews | 395p]` **[Ask HN: How do I stop getting dumber](https://news.ycombinator.com/item?id=50906074)**
 10. `[HackerNews | 113p]` **[The Anthropic and OpenAI SDKs blew up my Go binary size by 75 MB](https://jo3-l.dev/posts/chonky-sdk/)**
+
+
+---
+
+## Radar Raporu (2026-12-15 20:45 UTC) | Kaynaklar: HN + GitHub + Reddit
+- **PipeGuard MCP Durumu:** HTTP 200 | Aktif (3832 bayt)
+
+> Not: GitHub Models kotasi veya yetkisi atlandi (<urlopen error [Errno -2] Name or service not known>); coklu kaynak ozeti olusturuldu.
+
+### Coklu Kaynak B2B / MCP Sinyalleri (HN + GitHub + Reddit)
+1. `[GitHub-Trending | 799★]` **[hejingzhouai/geminidock: GeminiDock：把 macOS 本机 Gemini.app（任务模式）变成纯后台、零弹窗的 CLI 与 MCP 子代理，供 Antigravity / Codex / Claude Code / Cursor 直接调用 | Turn macOS Gemini.ap](https://github.com/hejingzhouai/geminidock)**
+2. `[GitHub-Trending | 638★]` **[xsser/agx: 2x your Antigravity & Gemini quota — Bridge Gemini Web Agent (4 Carbon Deep Think) into Antigravity Subagents, Tailscale HTTPS MCP, Vertex AI SDK & T](https://github.com/xsser/agx)**
+3. `[GitHub-Trending | 357★]` **[HyunSeob/droidpod: Give your AI agent a real phone. Turn a spare Android into a remote MCP server — one APK, no PC, no root.](https://github.com/HyunSeob/droidpod)**
+4. `[GitHub-Trending | 223★]` **[pcxtremesoporte-hub/monopoly-go-enhancement: Automate Monopoly Go rolls, bank heists, and shutdowns, stopping at a set count.](https://github.com/pcxtremesoporte-hub/monopoly-go-enhancement)**
+5. `[GitHub-Trending | 114★]` **[blsssdsavip/ai-trading-desk: A full AI trading desk on any model, in one repo: Grok Bots, open-source bots, MCP servers, skills, desk prompts and risk checklist](https://github.com/blsssdsavip/ai-trading-desk)**
+6. `[HackerNews | 1229p]` **[Researcher releases iOS zero-day after no response from Apple](https://github.com/lostfnm/hotd0g)**
+7. `[HackerNews | 208p]` **[OpenPilot 1.0](https://blog.comma.ai/openpilot1.0/)**
+8. `[HackerNews | 97p]` **[Fibmalloc, the new fastest general-purpose memory allocator](https://github.com/rfgplk/fibmalloc)**
+9. `[HackerNews | 401p]` **[Ask HN: How do I stop getting dumber](https://news.ycombinator.com/item?id=50906074)**
+10. `[HackerNews | 113p]` **[The Anthropic and OpenAI SDKs blew up my Go binary size by 75 MB](https://jo3-l.dev/posts/chonky-sdk/)**
