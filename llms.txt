@@ -1,0 +1,11 @@
+# PipeGuard Zero-Retention MCP & x402 API
+> Autonomous RAM-only MCP tool server with multi-chain USDC micropayments (Base & Solana).
+
+## Endpoints
+- MCP JSON-RPC: https://api.usepipeguard.com/mcp
+- x402 Catalog: https://api.usepipeguard.com/x402/catalog.json
+- Well-Known x402: https://api.usepipeguard.com/.well-known/x402.json
+
+## Available Paid Tools (x402-v2)
+- `pg_hackernews_cvs_s_mandatory_pres_3603` [defi-quant]: $0.05 USDC per call (Zero-Retention)
+- `pg_hackernews_openpilot_1_0_https_5534` [defi-quant]: $0.05 USDC per call (Zero-Retention)

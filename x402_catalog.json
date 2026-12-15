@@ -1,20 +1,28 @@
 {
   "schema_version": "x402-v2",
   "provider": "PipeGuard Autonomous Factory (JarvisCore)",
-  "updated_at": "2026-12-15T22:36:04Z",
+  "updated_at": "2026-12-15T22:39:44Z",
   "total_tools": 2,
   "accepted_networks": [
     "Base (eip155:8453)",
     "Solana Mainnet"
   ],
+  "discovery": {
+    "mcp": "https://api.usepipeguard.com/mcp",
+    "x402_catalog": "https://api.usepipeguard.com/x402/catalog.json",
+    "well_known": "https://api.usepipeguard.com/.well-known/x402.json",
+    "llms_txt": "https://api.usepipeguard.com/llms.txt",
+    "github": "https://github.com/ajansblackgri-source/pipeguard-mcp-server"
+  },
   "tools": [
     {
       "tool_name": "pg_hackernews_cvs_s_mandatory_pres_3603",
+      "category": "defi-quant",
       "mcp_endpoint": "https://api.usepipeguard.com/mcp",
       "method": "tools/call",
       "zero_retention": true,
       "pricing": {
-        "amount_usd": "0.01",
+        "amount_usd": "0.05",
         "currency": "USDC",
         "model": "per_call"
       },
@@ -25,7 +33,7 @@
           "network_name": "Base Mainnet",
           "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
           "payTo": "0xBCF04F2d8dCfed81dB073AB5EbBfee7c4d7acede",
-          "maxAmountRequired": "10000"
+          "maxAmountRequired": "50000"
         },
         {
           "protocol": "x402-v2",
@@ -33,7 +41,7 @@
           "network_name": "Solana Mainnet",
           "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
           "payTo": "AJ6ooPci6km7uQsFM3GrordWLn3WxTE45pAvq3fzsxou",
-          "maxAmountRequired": "10000"
+          "maxAmountRequired": "50000"
         }
       ],
       "input_schema": {
@@ -50,11 +58,12 @@
     },
     {
       "tool_name": "pg_hackernews_openpilot_1_0_https_5534",
+      "category": "defi-quant",
       "mcp_endpoint": "https://api.usepipeguard.com/mcp",
       "method": "tools/call",
       "zero_retention": true,
       "pricing": {
-        "amount_usd": "0.01",
+        "amount_usd": "0.05",
         "currency": "USDC",
         "model": "per_call"
       },
@@ -65,7 +74,7 @@
           "network_name": "Base Mainnet",
           "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
           "payTo": "0xBCF04F2d8dCfed81dB073AB5EbBfee7c4d7acede",
-          "maxAmountRequired": "10000"
+          "maxAmountRequired": "50000"
         },
         {
           "protocol": "x402-v2",
@@ -73,7 +82,7 @@
           "network_name": "Solana Mainnet",
           "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
           "payTo": "AJ6ooPci6km7uQsFM3GrordWLn3WxTE45pAvq3fzsxou",
-          "maxAmountRequired": "10000"
+          "maxAmountRequired": "50000"
         }
       ],
       "input_schema": {
