@@ -118,3 +118,23 @@ Aşağıda, canlı gündem sinyallerini inceliyor ve solo geliştirici tarafınd
 8. `[HackerNews | 97p]` **[Fibmalloc, the new fastest general-purpose memory allocator](https://github.com/rfgplk/fibmalloc)**
 9. `[HackerNews | 401p]` **[Ask HN: How do I stop getting dumber](https://news.ycombinator.com/item?id=50906074)**
 10. `[HackerNews | 113p]` **[The Anthropic and OpenAI SDKs blew up my Go binary size by 75 MB](https://jo3-l.dev/posts/chonky-sdk/)**
+
+
+---
+
+## Radar Raporu (2026-12-16 11:29 UTC) | Kaynaklar: HN + GitHub + Reddit
+- **PipeGuard MCP Durumu:** HTTP 200 | Aktif (10064 bayt)
+
+> Not: GitHub Models kotasi veya yetkisi atlandi (<urlopen error [Errno -2] Name or service not known>); coklu kaynak ozeti olusturuldu.
+
+### Coklu Kaynak B2B / MCP Sinyalleri (HN + GitHub + Reddit)
+1. `[GitHub-Trending | 822★]` **[hejingzhouai/geminidock: GeminiDock：把 macOS 本机 Gemini.app（任务模式）变成纯后台、零弹窗的 CLI 与 MCP 子代理，供 Antigravity / Codex / Claude Code / Cursor 直接调用 | Turn macOS Gemini.ap](https://github.com/hejingzhouai/geminidock)**
+2. `[GitHub-Trending | 679★]` **[xsser/agx: 2x your Antigravity & Gemini quota — Bridge Gemini Web Agent (4 Carbon Deep Think) into Antigravity Subagents, Tailscale HTTPS MCP, Vertex AI SDK & T](https://github.com/xsser/agx)**
+3. `[GitHub-Trending | 420★]` **[HyunSeob/droidpod: Give your AI agent a real phone. Turn a spare Android into a remote MCP server — one APK, no PC, no root.](https://github.com/HyunSeob/droidpod)**
+4. `[GitHub-Trending | 224★]` **[lymvista/DeskDive: Open-source 16 MB Rust alternative to OpenAI Skydive for Linux, Windows & macOS. <6 ms capture, DeepSeek / Gemini Live / Ollama / any model +](https://github.com/lymvista/DeskDive)**
+5. `[GitHub-Trending | 223★]` **[pcxtremesoporte-hub/monopoly-go-enhancement: Automate Monopoly Go rolls, bank heists, and shutdowns, stopping at a set count.](https://github.com/pcxtremesoporte-hub/monopoly-go-enhancement)**
+6. `[HackerNews | 373p]` **[Privacy and Security Notice: Health100 Personal Health Records Privacy Policy](https://www.health100.com/phr_privacy_policy)**
+7. `[HackerNews | 44p]` **[10 years after "stop training radiologists", AI fails 81-93% of full CT reports](https://radaibench.org/articles/why-impressive-radiology-ai-scores-fall-apart-on-real-ct-reports/)**
+8. `[HackerNews | 733p]` **[Rtings discovers TV firmware mentioning their name, used to cheat during testing [video]](https://www.youtube.com/watch?v=1Lka-hNXP74)**
+9. `[HackerNews | 45p]` **[Volumetric clouds in WebGL 2, rendered in real time in the browser](https://cloud-lab-lovis.vercel.app)**
+10. `[HackerNews | 2241p]` **[Researcher releases iOS zero-day after no response from Apple](https://github.com/lostfnm/hotd0g)**
