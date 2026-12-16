@@ -1,7 +1,7 @@
 # PipeGuard Autonomous Ops Report
-- **Timestamp (UTC):** 2026-12-16T16:35:23.689532+00:00
-- **MCP Endpoint:** `https://api.usepipeguard.com/mcp` | `tools_list_ok=True` | `latency_ms=480.0` | `dmarc_pass=True`
-- **GitHub PR #22885:** `{'pr_number': 22885, 'state': 'open', 'merged': False, 'mergeable_state': 'clean', 'comments': 1}`
+- **Timestamp (UTC):** 2026-12-16T23:42:33.286090+00:00
+- **MCP Endpoint:** `https://api.usepipeguard.com/mcp` | `tools_list_ok=True` | `latency_ms=477.4` | `dmarc_pass=True`
+- **GitHub PR #22885:** `{'pr_number': 22885, 'state': 'open', 'merged': False, 'mergeable_state': 'unknown', 'comments': 1}`
 - **mcpservers.org:** `LIVE (HTTP 200)`
 - **Content Engine:** SKIPPED_ARTICLE_DUE_TO_GEMINI_ERROR: Gemini HTTP 403: {
   "error": {
@@ -14,10 +14,10 @@
         "reason": "API_KEY_SERVICE_BLOCKED",
         "domain": "googleapis.com",
         "metadata": {
-          "apiName": "aiplatform.googleapis.com",
-          "service": "aiplatform.googleapis.com",
           "consumer": "projects/852932602255",
-          "methodName": "google.cloud.aiplatform.v1.PredictionService.GenerateContent"
+          "apiName": "aiplatform.googleapis.com",
+          "methodName": "google.cloud.aiplatform.v1.PredictionService.GenerateContent",
+          "service": "aiplatform.googleapis.com"
         }
       },
       {
@@ -41,10 +41,10 @@
         "reason": "API_KEY_SERVICE_BLOCKED",
         "domain": "googleapis.com",
         "metadata": {
-          "methodName": "google.cloud.aiplatform.v1.PredictionService.GenerateContent",
+          "apiName": "aiplatform.googleapis.com",
           "service": "aiplatform.googleapis.com",
           "consumer": "projects/852932602255",
-          "apiName": "aiplatform.googleapis.com"
+          "methodName": "google.cloud.aiplatform.v1.PredictionService.GenerateContent"
         }
       },
       {
@@ -55,7 +55,7 @@
     ]
   }
 }):*
-- MCP health (`https://api.usepipeguard.com/mcp`): `tools_list_ok=True`, `latency_ms=480.0`, `dmarc_pass=True`.
+- MCP health (`https://api.usepipeguard.com/mcp`): `tools_list_ok=True`, `latency_ms=477.4`, `dmarc_pass=True`.
 - PR #22885 status: `state=open`, `merged=False`.
 - Directory & content engine: `mcpservers.org=LIVE (HTTP 200)`, `article=SKIPPED_ARTICLE_DUE_TO_GEMINI_ERROR: Gemini HTTP 403: {
   "error": {
@@ -68,10 +68,10 @@
         "reason": "API_KEY_SERVICE_BLOCKED",
         "domain": "googleapis.com",
         "metadata": {
-          "apiName": "aiplatform.googleapis.com",
-          "service": "aiplatform.googleapis.com",
           "consumer": "projects/852932602255",
-          "methodName": "google.cloud.aiplatform.v1.PredictionService.GenerateContent"
+          "apiName": "aiplatform.googleapis.com",
+          "methodName": "google.cloud.aiplatform.v1.PredictionService.GenerateContent",
+          "service": "aiplatform.googleapis.com"
         }
       },
       {
