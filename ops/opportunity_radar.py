@@ -1,4 +1,4 @@
-import datetime
+﻿import datetime
 import json
 import os
 import urllib.error
@@ -181,7 +181,7 @@ def generate_brief(signals: list[dict], mcp_status: str) -> str:
                 data = json.loads(r.read().decode("utf-8"))
                 return data["choices"][0]["message"]["content"].strip()
         except Exception as e:
-            note = f"> Not: GitHub Models kotasi veya yetkisi atlandi ({e}); coklu kaynak ozeti olusturuldu.\n\n"
+            note = "> Not: GitHub Models kotasi veya yetkisi atlandi (API/DNS erisimi yok); coklu kaynak ozeti olusturuldu.\n\n"
     else:
         note = ""
 
