@@ -158,3 +158,23 @@ Aşağıda, canlı gündem sinyallerini inceliyor ve solo geliştirici tarafınd
 8. `[HackerNews | 65p]` **[Volumetric clouds in WebGL 2, rendered in real time in the browser](https://cloud-lab-lovis.vercel.app)**
 9. `[HackerNews | 750p]` **[Rtings discovers TV firmware mentioning their name, used to cheat during testing [video]](https://www.youtube.com/watch?v=1Lka-hNXP74)**
 10. `[HackerNews | 2259p]` **[Researcher releases iOS zero-day after no response from Apple](https://github.com/lostfnm/hotd0g)**
+
+
+---
+
+## Radar Raporu (2026-12-16 18:40 UTC) | Kaynaklar: HN + GitHub + Reddit
+- **PipeGuard MCP Durumu:** HTTP 200 | Aktif (10449 bayt)
+
+> Not: GitHub Models kotasi veya yetkisi atlandi (API/DNS erisimi yok); coklu kaynak ozeti olusturuldu.
+
+### Coklu Kaynak B2B / MCP Sinyalleri (HN + GitHub + Reddit)
+1. `[GitHub-Trending | 839★]` **[hejingzhouai/geminidock: GeminiDock：把 macOS 本机 Gemini.app（任务模式）变成纯后台、零弹窗的 CLI 与 MCP 子代理，供 Antigravity / Codex / Claude Code / Cursor 直接调用 | Turn macOS Gemini.ap](https://github.com/hejingzhouai/geminidock)**
+2. `[GitHub-Trending | 833★]` **[lymvista/DeskDive: Open-source 16 MB Rust alternative to OpenAI Skydive for Linux, Windows & macOS. <6 ms capture, DeepSeek / Gemini Live / Ollama / any model +](https://github.com/lymvista/DeskDive)**
+3. `[GitHub-Trending | 692★]` **[xsser/agx: 2x your Antigravity & Gemini quota — Bridge Gemini Web Agent (4 Carbon Deep Think) into Antigravity Subagents, Tailscale HTTPS MCP, Vertex AI SDK & T](https://github.com/xsser/agx)**
+4. `[GitHub-Trending | 443★]` **[HyunSeob/droidpod: Give your AI agent a real phone. Turn a spare Android into a remote MCP server — one APK, no PC, no root.](https://github.com/HyunSeob/droidpod)**
+5. `[GitHub-Trending | 223★]` **[pcxtremesoporte-hub/monopoly-go-enhancement: Automate Monopoly Go rolls, bank heists, and shutdowns, stopping at a set count.](https://github.com/pcxtremesoporte-hub/monopoly-go-enhancement)**
+6. `[HackerNews | 401p]` **[Gemini Titanium](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/)**
+7. `[HackerNews | 260p]` **[Micron and Apple expand partnership with American-made memory](https://www.apple.com/newsroom/2026/12/micron-and-apple-expand-partnership-with-american-made-memory/)**
+8. `[HackerNews | 213p]` **[Allstate has been attacked almost continuously by AI tools](https://www.allstate.com/serviceupdate)**
+9. `[HackerNews | 228p]` **[Opensky – Open-source alternative to OpenAI Skydive](https://github.com/saadkamal/opensky)**
+10. `[HackerNews | 92p]` **[AI undermines decades of research on effective problem solving](https://www.fast.ai/posts/2026-12-09-problem-finding/)**
