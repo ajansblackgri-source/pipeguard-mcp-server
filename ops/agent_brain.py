@@ -143,56 +143,43 @@ def check_mcpservers_listing() -> str:
 def call_gemini(prompt: str) -> str:
     if not GEMINI_API_KEY:
         raise RuntimeError("GEMINI_API_KEY is missing.")
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={GEMINI_API_KEY}"
-    payload = {
-        "contents": [{"parts": [{"text": prompt}]}],
-        "generationConfig": {"temperature": 0.4, "maxOutputTokens": 4096}
-    }
+
+    if GEMINI_API_KEY.startswith("AQ."):
+        url = f"https://aiplatform.googleapis.com/v1/publishers/google/models/gemini-2.5-flash:generateContent?key={GEMINI_API_KEY}"
+        payload = {
+            "contents": [{"role": "user", "parts": [{"text": prompt}]}],
+            "generationConfig": {"temperature": 0.4, "maxOutputTokens": 4096}
+        }
+    else:
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={GEMINI_API_KEY}"
+        payload = {
+            "contents": [{"parts": [{"text": prompt}]}],
+            "generationConfig": {"temperature": 0.4, "maxOutputTokens": 4096}
+        }
+
     req = urllib.request.Request(
         url,
         data=json.dumps(payload).encode("utf-8"),
         headers={"Content-Type": "application/json"},
         method="POST"
     )
-    with urllib.request.urlopen(req, timeout=60) as resp:
-        data = json.loads(resp.read().decode("utf-8"))
-        return data["candidates"][0]["content"]["parts"][0]["text"].strip()
-
-
-def publish_to_devto(title: str, markdown_body: str, tags: list[str]) -> str:
-    if not DEVTO_API_KEY:
-        return "SKIPPED (DEVTO_API_KEY not set — saved to docs/blog/)"
-    payload = {
-        "article": {
-            "title": title,
-            "published": True,
-            "body_markdown": markdown_body,
-            "tags": tags[:4],
-            "canonical_url": "https://usepipeguard.com"
-        }
-    }
-    req = urllib.request.Request(
-        "https://dev.to/api/articles",
-        data=json.dumps(payload).encode("utf-8"),
-        headers={
-            "Content-Type": "application/json",
-            "api-key": DEVTO_API_KEY,
-            "User-Agent": "PipeGuard-Gemini-Agent"
-        },
-        method="POST"
-    )
     try:
-        with urllib.request.urlopen(req, timeout=25) as resp:
-            res = json.loads(resp.read().decode("utf-8"))
-            return f"PUBLISHED: {res.get('url')}"
-    except Exception as exc:
-        return f"DEVTO_ERROR: {exc}"
+        with urllib.request.urlopen(req, timeout=60) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+            return data["candidates"][0]["content"]["parts"][0]["text"].strip()
+    except urllib.error.HTTPError as err:
+        detail = ""
+        try:
+            detail = err.read().decode("utf-8", errors="replace").strip()
+        except Exception:
+            detail = str(err)
+        raise RuntimeError(f"Gemini HTTP {err.code}: {detail}") from err
 
 
 def maybe_generate_article(state: dict) -> str:
     now = datetime.now(timezone.utc)
     today_str = now.strftime("%Y-%m-%d")
-    is_publish_day = now.weekday() in (0, 2, 4)  # Mon, Wed, Fri
+    is_publish_day = now.weekday() in (0, 2, 4)
 
     if not FORCE_ARTICLE:
         if not is_publish_day or state.get("last_article_date") == today_str:
@@ -202,6 +189,9 @@ def maybe_generate_article(state: dict) -> str:
     next_topic = next((t for t in ARTICLE_TOPICS if t["slug"] not in published), None)
     if not next_topic:
         return "All queued SEO topics have been published."
+
+    if not GEMINI_API_KEY:
+        return "SKIPPED_ARTICLE (GEMINI_API_KEY missing; health & ops report still recorded)"
 
     prompt = f"""Write a deep, practical, production-grade technical engineering article in English for software engineers building AI agents and MCP workflows.
 
@@ -216,7 +206,11 @@ Requirements:
 - Tone: authoritative, concrete, engineer-to-engineer, zero marketing fluff.
 - Output pure Markdown without surrounding code fences."""
 
-    article_md = call_gemini(prompt)
+    try:
+        article_md = call_gemini(prompt)
+    except Exception as exc:
+        return f"SKIPPED_ARTICLE_DUE_TO_GEMINI_ERROR: {exc}"
+
     article_md = re.sub(r"^```markdown\s*|\s*```$", "", article_md.strip())
 
     BLOG_DIR.mkdir(parents=True, exist_ok=True)
@@ -224,18 +218,26 @@ Requirements:
     full_doc = f"# {next_topic['title']}\n\n*Published: {today_str} | Author: PipeGuard Engineering*\n\n{article_md}\n"
     out_path.write_text(full_doc, encoding="utf-8")
 
-    # Update blog index
     index_lines = ["# PipeGuard Technical Blog & MCP Guides\n"]
     for md_file in sorted(BLOG_DIR.glob("202*.md"), reverse=True):
         first_line = md_file.read_text(encoding="utf-8").splitlines()[0].lstrip("# ").strip()
         index_lines.append(f"- [{first_line}](./{md_file.name})")
     (BLOG_DIR / "INDEX.md").write_text("\n".join(index_lines) + "\n", encoding="utf-8")
 
-    devto_status = publish_to_devto(next_topic["title"], article_md, ["mcp", "ai", "security", "fintech"])
-
     state.setdefault("published_slugs", []).append(next_topic["slug"])
     state["last_article_date"] = today_str
-    return f"Generated `{out_path.relative_to(ROOT)}` | Dev.to: {devto_status}"
+    return f"Generated `{out_path.relative_to(ROOT)}`"
+
+
+def build_fallback_brief(health: dict, pr_status: dict, directory_status: str, article_result: str, notes: list) -> str:
+    lines = [
+        f"- MCP health (`{MCP_ENDPOINT}`): `tools_list_ok={health.get('tools_list_ok')}`, `latency_ms={health.get('latency_ms')}`, `dmarc_pass={health.get('dmarc_pass')}`.",
+        f"- PR #22885 status: `state={pr_status.get('state', 'n/a')}`, `merged={pr_status.get('merged', 'n/a')}`.",
+        f"- Directory & content engine: `mcpservers.org={directory_status}`, `article={article_result}`."
+    ]
+    if notes:
+        lines.append(f"- Pending items: {'; '.join(notes)}.")
+    return "\n".join(lines)
 
 
 def main() -> None:
@@ -260,7 +262,10 @@ def main() -> None:
     try:
         ai_brief = call_gemini(summary_prompt)
     except Exception as exc:
-        ai_brief = f"Gemini summary unavailable: {exc}"
+        ai_brief = (
+            f"*Gemini fallback summary ({exc}):*\n"
+            + build_fallback_brief(health, pr_status, directory_status, article_result, state.get("notes", []))
+        )
 
     report = f"""# PipeGuard Autonomous Ops Report
 - **Timestamp (UTC):** {datetime.now(timezone.utc).isoformat()}
@@ -269,9 +274,10 @@ def main() -> None:
 - **mcpservers.org:** `{directory_status}`
 - **Content Engine:** {article_result}
 
-## Gemini Executive Brief
+## Executive Brief
 {ai_brief}
 """
+    REPORT_FILE.parent.mkdir(parents=True, exist_ok=True)
     REPORT_FILE.write_text(report, encoding="utf-8")
     print(report)
 
