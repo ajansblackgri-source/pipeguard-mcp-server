@@ -5,9 +5,9 @@
   ],
   "last_health_check": {
     "endpoint": "https://api.usepipeguard.com/mcp",
-    "checked_at": "2026-12-16T11:32:04.130338+00:00",
+    "checked_at": "2026-12-16T16:35:20.879470+00:00",
     "tools_list_status": 200,
-    "latency_ms": 452.8,
+    "latency_ms": 480.0,
     "retention_header": "n/a",
     "tools_list_ok": true,
     "dmarc_pass": true,
