@@ -8,9 +8,10 @@
 
 ## Available Paid Tools (x402-v2)
 - `pg_market_signal_multi_chain_ba_dc40` [data-utility]: $0.01 USDC per call (Zero-Retention)
-- `pg_market_signal_zero_retention_2f76` [security-privacy]: $0.03 USDC per call (Zero-Retention)
+- `pg_market_signal_zero_retention_2f76` [data-utility]: $0.01 USDC per call (Zero-Retention)
 - `pg_market_signal_zero_retention_51d6` [data-utility]: $0.01 USDC per call (Zero-Retention)
 - `pg_market_signal_zero_retention_7ad7` [data-utility]: $0.01 USDC per call (Zero-Retention)
+- `pg_market_signal_zero_retention_8396` [security-privacy]: $0.03 USDC per call (Zero-Retention)
 - `pg_market_signal_zero_retention_c2d3` [data-utility]: $0.01 USDC per call (Zero-Retention)
 - `pg_market_signal_zero_retention_c49b` [data-utility]: $0.01 USDC per call (Zero-Retention)
 - `pg_market_signal_zero_retention_f56b` [data-utility]: $0.01 USDC per call (Zero-Retention)
@@ -18,5 +19,6 @@
 - `pg_oss_astranl_astranl_588d_bf61d4` [data-utility]: $0.01 USDC per call (Zero-Retention)
 - `pg_oss_hours_plan_9328_08bf87` [data-utility]: $0.01 USDC per call (Zero-Retention)
 - `pg_oss_josher_base_9595_86b057` [data-utility]: $0.01 USDC per call (Zero-Retention)
+- `pg_oss_radarbg_radar_5e80_557288` [data-utility]: $0.01 USDC per call (Zero-Retention)
 - `pg_peppol_ubl_einvoice_validator_907dc5` [data-utility]: $0.01 USDC per call (Zero-Retention)
 - `pg_pre_flight_domain_security_check_3e8a81` [security-privacy]: $0.03 USDC per call (Zero-Retention)
