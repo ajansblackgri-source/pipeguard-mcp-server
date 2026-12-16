@@ -9,7 +9,7 @@ Autonomous, zero-retention (RAM-only, 0ms disk storage) Model Context Protocol (
 - **x402 v2 Live Catalog:** `https://api.usepipeguard.com/x402/catalog.json`
 - **Well-Known Discovery:** `https://api.usepipeguard.com/.well-known/x402.json`
 - **LLM / Agent Index:** `https://api.usepipeguard.com/llms.txt`
-- **Last Updated (UTC):** `2026-12-15T23:10:42Z`
+- **Last Updated (UTC):** `2026-12-16T06:15:00Z`
 
 ## Quick MCP Client Configuration
 ```json
@@ -25,13 +25,18 @@ Autonomous, zero-retention (RAM-only, 0ms disk storage) Model Context Protocol (
 ## Live Paid Tools Catalog
 | Tool Name | Category | Price (USDC) | Networks | Retention |
 | :--- | :--- | :--- | :--- | :--- |
-| `pg_hackernews_cvs_s_mandatory_pres_3603` | `data-utility` | `$0.01 USDC` | Base + Solana | RAM-Only |
-| `pg_hackernews_openpilot_1_0_https_5534` | `data-utility` | `$0.01 USDC` | Base + Solana | RAM-Only |
-| `pg_market_signal_multi_chain_ba_dc40` | `defi-quant` | `$0.05 USDC` | Base + Solana | RAM-Only |
-| `pg_market_signal_zero_retention_51d6` | `security-privacy` | `$0.03 USDC` | Base + Solana | RAM-Only |
-| `pg_market_signal_zero_retention_7ad7` | `compliance-xml` | `$0.03 USDC` | Base + Solana | RAM-Only |
-| `pg_market_signal_zero_retention_c2d3` | `security-privacy` | `$0.03 USDC` | Base + Solana | RAM-Only |
-| `pg_market_signal_zero_retention_f56b` | `security-privacy` | `$0.03 USDC` | Base + Solana | RAM-Only |
+| `pg_market_signal_multi_chain_ba_dc40` | `data-utility` | `$0.01 USDC` | Base + Solana | RAM-Only |
+| `pg_market_signal_zero_retention_51d6` | `data-utility` | `$0.01 USDC` | Base + Solana | RAM-Only |
+| `pg_market_signal_zero_retention_7ad7` | `data-utility` | `$0.01 USDC` | Base + Solana | RAM-Only |
+| `pg_market_signal_zero_retention_c2d3` | `data-utility` | `$0.01 USDC` | Base + Solana | RAM-Only |
+| `pg_market_signal_zero_retention_c49b` | `security-privacy` | `$0.03 USDC` | Base + Solana | RAM-Only |
+| `pg_market_signal_zero_retention_f56b` | `data-utility` | `$0.01 USDC` | Base + Solana | RAM-Only |
+| `pg_onchain_wallet_rpc_preflight_523b41` | `defi-quant` | `$0.05 USDC` | Base + Solana | RAM-Only |
+| `pg_oss_astranl_astranl_588d_bf61d4` | `data-utility` | `$0.01 USDC` | Base + Solana | RAM-Only |
+| `pg_oss_hours_plan_9328_08bf87` | `data-utility` | `$0.01 USDC` | Base + Solana | RAM-Only |
+| `pg_oss_josher_base_9595_86b057` | `data-utility` | `$0.01 USDC` | Base + Solana | RAM-Only |
+| `pg_peppol_ubl_einvoice_validator_907dc5` | `data-utility` | `$0.01 USDC` | Base + Solana | RAM-Only |
+| `pg_pre_flight_domain_security_check_3e8a81` | `security-privacy` | `$0.03 USDC` | Base + Solana | RAM-Only |
 
 ## Payment Flow (HTTP 402)
 Calling any `pg_*` tool without payment returns a standard `HTTP 402 Payment Required` JSON invoice specifying Base (`eip155:8453`) and Solana USDC recipient addresses. Pass the confirmed transaction hash via the `X-PAYMENT` HTTP header or `_x402_tx` tool argument.
