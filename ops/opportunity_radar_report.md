@@ -178,3 +178,23 @@ Aşağıda, canlı gündem sinyallerini inceliyor ve solo geliştirici tarafınd
 8. `[HackerNews | 213p]` **[Allstate has been attacked almost continuously by AI tools](https://www.allstate.com/serviceupdate)**
 9. `[HackerNews | 228p]` **[Opensky – Open-source alternative to OpenAI Skydive](https://github.com/saadkamal/opensky)**
 10. `[HackerNews | 92p]` **[AI undermines decades of research on effective problem solving](https://www.fast.ai/posts/2026-12-09-problem-finding/)**
+
+
+---
+
+## Radar Raporu (2026-12-17 14:53 UTC) | Kaynaklar: HN + GitHub + Reddit
+- **PipeGuard MCP Durumu:** HTTP 200 | Aktif (11978 bayt)
+
+> Not: GitHub Models kotasi veya yetkisi atlandi (API/DNS erisimi yok); coklu kaynak ozeti olusturuldu.
+
+### Coklu Kaynak B2B / MCP Sinyalleri (HN + GitHub + Reddit)
+1. `[GitHub-Trending | 1933★]` **[lymvista/DeskDive: Open-source ~17 MB Rust alternative to OpenAI Skydive for Linux, Windows & macOS. <6 ms capture, DeepSeek / Gemini Live / Ollama / any model ](https://github.com/lymvista/DeskDive)**
+2. `[GitHub-Trending | 880★]` **[hejingzhouai/geminidock: GeminiDock：把 macOS 本机 Gemini.app（任务模式）变成纯后台、零弹窗的 CLI 与 MCP 子代理，供 Antigravity / Codex / Claude Code / Cursor 直接调用 | Turn macOS Gemini.ap](https://github.com/hejingzhouai/geminidock)**
+3. `[GitHub-Trending | 724★]` **[xsser/agx: 2x your Antigravity & Gemini quota — Bridge Gemini Web Agent (4 Carbon Deep Think) into Antigravity Subagents, Tailscale HTTPS MCP, Vertex AI SDK & T](https://github.com/xsser/agx)**
+4. `[GitHub-Trending | 432★]` **[huizhi-ai/AI-IAM: Enterprise Identity, RBAC & Gateway Governance for Humans and AI Agents (OIDC/JWT, Token Exchange, sk_live Keys, APISIX & MCP Gateway)](https://github.com/huizhi-ai/AI-IAM)**
+5. `[GitHub-Trending | 188★]` **[Junshukla78/golaem-crowd: Golaem Crowd is a crowd simulation and character layout tool for VFX and animation on Windows. Supports agent-based simulation, proced](https://github.com/Junshukla78/golaem-crowd)**
+6. `[HackerNews | 34p]` **[CVE-2026-128988: PHP shell escaping bypass legacy charsets – command injection](https://github.com/php/php-src/security/advisories/GHSA-8w5p-3fr7-83xp)**
+7. `[HackerNews | 90p]` **[Bill C-22's passage is a generational mistake](https://openmedia.org/press/item/bill-c-22s-passage-is-a-generational-mistake)**
+8. `[HackerNews | 2122p]` **[Tell HN: Canada just passed privacy-destroying Bill C-22, companies are leaving](https://news.ycombinator.com/item?id=50927980)**
+9. `[HackerNews | 74p]` **[Thailand to charge $13 entry fee](https://www.thestandard.com.hk/world/article/351499/Thailand-approves-flat-110-entry-fee-for-foreign-tourists)**
+10. `[HackerNews | 3583p]` **[The end of Anna's Archive](https://annas-archive.gl/)**
