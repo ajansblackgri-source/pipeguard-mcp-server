@@ -9,7 +9,7 @@ Autonomous, zero-retention (RAM-only, 0ms disk storage) Model Context Protocol (
 - **x402 v2 Live Catalog:** `https://api.usepipeguard.com/x402/catalog.json`
 - **Well-Known Discovery:** `https://api.usepipeguard.com/.well-known/x402.json`
 - **LLM / Agent Index:** `https://api.usepipeguard.com/llms.txt`
-- **Last Updated (UTC):** `2026-12-17T21:23:28Z`
+- **Last Updated (UTC):** `2026-12-17T22:15:02Z`
 
 ## Quick MCP Client Configuration
 ```json
@@ -34,9 +34,10 @@ Autonomous, zero-retention (RAM-only, 0ms disk storage) Model Context Protocol (
 | `pg_market_signal_zero_retention_8396` | `data-utility` | `$0.01 USDC` | Base + Solana | RAM-Only |
 | `pg_market_signal_zero_retention_9ec3` | `data-utility` | `$0.01 USDC` | Base + Solana | RAM-Only |
 | `pg_market_signal_zero_retention_b33e` | `data-utility` | `$0.01 USDC` | Base + Solana | RAM-Only |
-| `pg_market_signal_zero_retention_bce7` | `security-privacy` | `$0.03 USDC` | Base + Solana | RAM-Only |
+| `pg_market_signal_zero_retention_bce7` | `data-utility` | `$0.01 USDC` | Base + Solana | RAM-Only |
 | `pg_market_signal_zero_retention_c2d3` | `data-utility` | `$0.01 USDC` | Base + Solana | RAM-Only |
 | `pg_market_signal_zero_retention_c49b` | `data-utility` | `$0.01 USDC` | Base + Solana | RAM-Only |
+| `pg_market_signal_zero_retention_d159` | `security-privacy` | `$0.03 USDC` | Base + Solana | RAM-Only |
 | `pg_market_signal_zero_retention_ef5c` | `data-utility` | `$0.01 USDC` | Base + Solana | RAM-Only |
 | `pg_market_signal_zero_retention_f56b` | `data-utility` | `$0.01 USDC` | Base + Solana | RAM-Only |
 | `pg_onchain_wallet_rpc_preflight_523b41` | `defi-quant` | `$0.05 USDC` | Base + Solana | RAM-Only |
