@@ -1,6 +1,6 @@
 # PipeGuard Autonomous Ops Report
-- **Timestamp (UTC):** 2026-12-18T03:33:57.242146+00:00
-- **MCP Endpoint:** `https://api.usepipeguard.com/mcp` | `tools_list_ok=True` | `latency_ms=463.8` | `dmarc_pass=True`
+- **Timestamp (UTC):** 2026-12-18T11:51:58.296408+00:00
+- **MCP Endpoint:** `https://api.usepipeguard.com/mcp` | `tools_list_ok=True` | `latency_ms=668.1` | `dmarc_pass=True`
 - **GitHub PR #22885:** `{'pr_number': 22885, 'state': 'open', 'merged': False, 'mergeable_state': 'clean', 'comments': 1}`
 - **mcpservers.org:** `LIVE (HTTP 200)`
 - **Content Engine:** SKIPPED_ARTICLE_DUE_TO_GEMINI_ERROR: Gemini HTTP 403: {
@@ -15,9 +15,9 @@
         "domain": "googleapis.com",
         "metadata": {
           "consumer": "projects/852932602255",
+          "service": "aiplatform.googleapis.com",
           "methodName": "google.cloud.aiplatform.v1.PredictionService.GenerateContent",
-          "apiName": "aiplatform.googleapis.com",
-          "service": "aiplatform.googleapis.com"
+          "apiName": "aiplatform.googleapis.com"
         }
       },
       {
@@ -41,10 +41,10 @@
         "reason": "API_KEY_SERVICE_BLOCKED",
         "domain": "googleapis.com",
         "metadata": {
+          "service": "aiplatform.googleapis.com",
           "consumer": "projects/852932602255",
-          "methodName": "google.cloud.aiplatform.v1.PredictionService.GenerateContent",
           "apiName": "aiplatform.googleapis.com",
-          "service": "aiplatform.googleapis.com"
+          "methodName": "google.cloud.aiplatform.v1.PredictionService.GenerateContent"
         }
       },
       {
@@ -55,7 +55,7 @@
     ]
   }
 }):*
-- MCP health (`https://api.usepipeguard.com/mcp`): `tools_list_ok=True`, `latency_ms=463.8`, `dmarc_pass=True`.
+- MCP health (`https://api.usepipeguard.com/mcp`): `tools_list_ok=True`, `latency_ms=668.1`, `dmarc_pass=True`.
 - PR #22885 status: `state=open`, `merged=False`.
 - Directory & content engine: `mcpservers.org=LIVE (HTTP 200)`, `article=SKIPPED_ARTICLE_DUE_TO_GEMINI_ERROR: Gemini HTTP 403: {
   "error": {
@@ -69,9 +69,9 @@
         "domain": "googleapis.com",
         "metadata": {
           "consumer": "projects/852932602255",
+          "service": "aiplatform.googleapis.com",
           "methodName": "google.cloud.aiplatform.v1.PredictionService.GenerateContent",
-          "apiName": "aiplatform.googleapis.com",
-          "service": "aiplatform.googleapis.com"
+          "apiName": "aiplatform.googleapis.com"
         }
       },
       {
