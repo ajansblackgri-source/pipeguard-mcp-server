@@ -9,7 +9,7 @@ Autonomous, zero-retention (RAM-only, 0ms disk storage) Model Context Protocol (
 - **x402 v2 Live Catalog:** `https://api.usepipeguard.com/x402/catalog.json`
 - **Well-Known Discovery:** `https://api.usepipeguard.com/.well-known/x402.json`
 - **LLM / Agent Index:** `https://api.usepipeguard.com/llms.txt`
-- **Last Updated (UTC):** `2026-12-18T14:15:01Z`
+- **Last Updated (UTC):** `2026-12-18T19:00:54Z`
 
 ## Quick MCP Client Configuration
 ```json
@@ -32,13 +32,14 @@ Autonomous, zero-retention (RAM-only, 0ms disk storage) Model Context Protocol (
 | `pg_market_signal_zero_retention_6f99` | `data-utility` | `$0.01 USDC` | Base + Solana | RAM-Only |
 | `pg_market_signal_zero_retention_7ad7` | `data-utility` | `$0.01 USDC` | Base + Solana | RAM-Only |
 | `pg_market_signal_zero_retention_8396` | `data-utility` | `$0.01 USDC` | Base + Solana | RAM-Only |
+| `pg_market_signal_zero_retention_9980` | `security-privacy` | `$0.03 USDC` | Base + Solana | RAM-Only |
 | `pg_market_signal_zero_retention_9ec3` | `data-utility` | `$0.01 USDC` | Base + Solana | RAM-Only |
 | `pg_market_signal_zero_retention_b33e` | `data-utility` | `$0.01 USDC` | Base + Solana | RAM-Only |
 | `pg_market_signal_zero_retention_bce7` | `data-utility` | `$0.01 USDC` | Base + Solana | RAM-Only |
 | `pg_market_signal_zero_retention_c2d3` | `data-utility` | `$0.01 USDC` | Base + Solana | RAM-Only |
 | `pg_market_signal_zero_retention_c49b` | `data-utility` | `$0.01 USDC` | Base + Solana | RAM-Only |
 | `pg_market_signal_zero_retention_d159` | `data-utility` | `$0.01 USDC` | Base + Solana | RAM-Only |
-| `pg_market_signal_zero_retention_dca6` | `security-privacy` | `$0.03 USDC` | Base + Solana | RAM-Only |
+| `pg_market_signal_zero_retention_dca6` | `data-utility` | `$0.01 USDC` | Base + Solana | RAM-Only |
 | `pg_market_signal_zero_retention_ef5c` | `data-utility` | `$0.01 USDC` | Base + Solana | RAM-Only |
 | `pg_market_signal_zero_retention_f56b` | `data-utility` | `$0.01 USDC` | Base + Solana | RAM-Only |
 | `pg_market_signal_zero_retention_ff38` | `data-utility` | `$0.01 USDC` | Base + Solana | RAM-Only |
@@ -48,9 +49,11 @@ Autonomous, zero-retention (RAM-only, 0ms disk storage) Model Context Protocol (
 | `pg_oss_ccheez_referee_3b53_bd18b0` | `data-utility` | `$0.01 USDC` | Base + Solana | RAM-Only |
 | `pg_oss_founden_suprsonic_83c0_505153` | `data-utility` | `$0.01 USDC` | Base + Solana | RAM-Only |
 | `pg_oss_hours_plan_9328_08bf87` | `data-utility` | `$0.01 USDC` | Base + Solana | RAM-Only |
+| `pg_oss_hristovdimitri_kristo_c332_4eea41` | `data-utility` | `$0.01 USDC` | Base + Solana | RAM-Only |
 | `pg_oss_josher_base_9595_86b057` | `data-utility` | `$0.01 USDC` | Base + Solana | RAM-Only |
 | `pg_oss_rachikachain_radhika_2dc0_0fb394` | `data-utility` | `$0.01 USDC` | Base + Solana | RAM-Only |
 | `pg_oss_radarbg_radar_5e80_557288` | `data-utility` | `$0.01 USDC` | Base + Solana | RAM-Only |
+| `pg_oss_renqtooo_mario_f6f6_3ccc2b` | `data-utility` | `$0.01 USDC` | Base + Solana | RAM-Only |
 | `pg_oss_slfguardian_guardian_0e36_762fc6` | `data-utility` | `$0.01 USDC` | Base + Solana | RAM-Only |
 | `pg_oss_yaka_alphagate_fb2a_7a8b7f` | `data-utility` | `$0.01 USDC` | Base + Solana | RAM-Only |
 | `pg_peppol_ubl_einvoice_validator_907dc5` | `data-utility` | `$0.01 USDC` | Base + Solana | RAM-Only |
