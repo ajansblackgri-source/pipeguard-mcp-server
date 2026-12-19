@@ -218,3 +218,23 @@ Aşağıda, canlı gündem sinyallerini inceliyor ve solo geliştirici tarafınd
 8. `[HackerNews | 236p]` **[Lies, Damned Lies, and AI Benchmarks](https://hamel.dev/blog/posts/benchmarks/)**
 9. `[HackerNews | 278p]` **[IP address retention by ISPs approved in Germany](https://www.bundestag.de/dokumente/textarchiv/2026/kw51-de-ip-adressspeicherung-1245328)**
 10. `[HackerNews | 597p]` **[The Hacker News community in your city](https://meet.hn)**
+
+
+---
+
+## Radar Raporu (2026-12-19 13:52 UTC) | Kaynaklar: HN + GitHub + Reddit
+- **PipeGuard MCP Durumu:** HTTP 200 | Aktif (19486 bayt)
+
+> Not: GitHub Models kotasi veya yetkisi atlandi (API/DNS erisimi yok); coklu kaynak ozeti olusturuldu.
+
+### Coklu Kaynak B2B / MCP Sinyalleri (HN + GitHub + Reddit)
+1. `[GitHub-Trending | 3772★]` **[lymvista/DeskDive: Open-source ~17 MB Rust alternative to OpenAI Skydive for Linux, Windows & macOS. <6 ms capture, DeepSeek / Gemini Live / Ollama / any model ](https://github.com/lymvista/DeskDive)**
+2. `[GitHub-Trending | 940★]` **[web-casa/divemakeup: Open-source ~30 MB Go alternative to OpenAI Skydive for macOS 14+, Windows & Linux — real-time voice, click-through screen annotation, read](https://github.com/web-casa/divemakeup)**
+3. `[GitHub-Trending | 813★]` **[huizhi-ai/AI-IAM: Enterprise Identity, RBAC & Gateway Governance for Humans and AI Agents (OIDC/JWT, Token Exchange, sk_live Keys, APISIX & MCP Gateway)](https://github.com/huizhi-ai/AI-IAM)**
+4. `[GitHub-Trending | 526★]` **[rustyardorg/rustyard: Free, open-source app store and package manager for Rust apps. Includes an MCP server for AI agents, a REST API and an open registry.](https://github.com/rustyardorg/rustyard)**
+5. `[GitHub-Trending | 196★]` **[zeeekh35k/ai-trading-agent: AI trading agent for US stocks: a stock scanner, stock picker and prediction engine in one CLI. Factor screening across 2,500+ ticke](https://github.com/zeeekh35k/ai-trading-agent)**
+6. `[HackerNews | 483p]` **[Wix refunded my com domain transfer, locked my account, and now claims ownership](https://news.ycombinator.com/item?id=50962809)**
+7. `[HackerNews | 81p]` **[What Happened to 3dfx](https://dfarq.homeip.net/why-3dfx-failed-in-the-year-2000/)**
+8. `[HackerNews | 1279p]` **[Anna's Archive Torrent Swarm Triage](https://project-elyx.github.io/ATor/)**
+9. `[HackerNews | 7p]` **[The Wastefulness of Tech](https://tadaima.bearblog.dev/buy-buy-buy-consume-consume-consume/)**
+10. `[HackerNews | 621p]` **[Muse Glimmer 1.5](https://dev.meta.ai/models/muse-glimmer)**
