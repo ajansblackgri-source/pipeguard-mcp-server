@@ -1,8 +1,8 @@
 {
   "schema_version": "x402-v2",
   "provider": "PipeGuard Autonomous Factory (JarvisCore)",
-  "updated_at": "2026-12-18T22:15:02Z",
-  "total_tools": 34,
+  "updated_at": "2026-12-19T06:15:02Z",
+  "total_tools": 38,
   "accepted_networks": [
     "Base (eip155:8453)",
     "Solana Mainnet"
@@ -181,12 +181,12 @@
     },
     {
       "tool_name": "pg_market_signal_zero_retention_54e1",
-      "category": "security-privacy",
+      "category": "data-utility",
       "mcp_endpoint": "https://api.usepipeguard.com/mcp",
       "method": "tools/call",
       "zero_retention": true,
       "pricing": {
-        "amount_usd": "0.03",
+        "amount_usd": "0.01",
         "currency": "USDC",
         "model": "per_call"
       },
@@ -197,7 +197,7 @@
           "network_name": "Base Mainnet",
           "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
           "payTo": "0xBCF04F2d8dCfed81dB073AB5EbBfee7c4d7acede",
-          "maxAmountRequired": "30000"
+          "maxAmountRequired": "10000"
         },
         {
           "protocol": "x402-v2",
@@ -205,7 +205,7 @@
           "network_name": "Solana Mainnet",
           "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
           "payTo": "AJ6ooPci6km7uQsFM3GrordWLn3WxTE45pAvq3fzsxou",
-          "maxAmountRequired": "30000"
+          "maxAmountRequired": "10000"
         }
       ],
       "input_schema": {
@@ -713,6 +713,47 @@
       }
     },
     {
+      "tool_name": "pg_market_signal_zero_retention_efce",
+      "category": "security-privacy",
+      "mcp_endpoint": "https://api.usepipeguard.com/mcp",
+      "method": "tools/call",
+      "zero_retention": true,
+      "pricing": {
+        "amount_usd": "0.03",
+        "currency": "USDC",
+        "model": "per_call"
+      },
+      "payment_channels": [
+        {
+          "protocol": "x402-v2",
+          "network": "eip155:8453",
+          "network_name": "Base Mainnet",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xBCF04F2d8dCfed81dB073AB5EbBfee7c4d7acede",
+          "maxAmountRequired": "30000"
+        },
+        {
+          "protocol": "x402-v2",
+          "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+          "network_name": "Solana Mainnet",
+          "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "payTo": "AJ6ooPci6km7uQsFM3GrordWLn3WxTE45pAvq3fzsxou",
+          "maxAmountRequired": "30000"
+        }
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "payload": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "payload"
+        ]
+      }
+    },
+    {
       "tool_name": "pg_market_signal_zero_retention_f56b",
       "category": "data-utility",
       "mcp_endpoint": "https://api.usepipeguard.com/mcp",
@@ -836,6 +877,47 @@
       }
     },
     {
+      "tool_name": "pg_oss_agentrootdev_agentroot_c56a_cd0902",
+      "category": "ai-agent-infra",
+      "mcp_endpoint": "https://api.usepipeguard.com/mcp",
+      "method": "tools/call",
+      "zero_retention": true,
+      "pricing": {
+        "amount_usd": "0.02",
+        "currency": "USDC",
+        "model": "per_call"
+      },
+      "payment_channels": [
+        {
+          "protocol": "x402-v2",
+          "network": "eip155:8453",
+          "network_name": "Base Mainnet",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xBCF04F2d8dCfed81dB073AB5EbBfee7c4d7acede",
+          "maxAmountRequired": "20000"
+        },
+        {
+          "protocol": "x402-v2",
+          "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+          "network_name": "Solana Mainnet",
+          "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "payTo": "AJ6ooPci6km7uQsFM3GrordWLn3WxTE45pAvq3fzsxou",
+          "maxAmountRequired": "20000"
+        }
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "payload": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "payload"
+        ]
+      }
+    },
+    {
       "tool_name": "pg_oss_astranl_astranl_588d_bf61d4",
       "category": "data-utility",
       "mcp_endpoint": "https://api.usepipeguard.com/mcp",
@@ -878,6 +960,47 @@
     },
     {
       "tool_name": "pg_oss_boowenchen_stellar_b99a_3cc926",
+      "category": "data-utility",
+      "mcp_endpoint": "https://api.usepipeguard.com/mcp",
+      "method": "tools/call",
+      "zero_retention": true,
+      "pricing": {
+        "amount_usd": "0.01",
+        "currency": "USDC",
+        "model": "per_call"
+      },
+      "payment_channels": [
+        {
+          "protocol": "x402-v2",
+          "network": "eip155:8453",
+          "network_name": "Base Mainnet",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xBCF04F2d8dCfed81dB073AB5EbBfee7c4d7acede",
+          "maxAmountRequired": "10000"
+        },
+        {
+          "protocol": "x402-v2",
+          "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+          "network_name": "Solana Mainnet",
+          "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "payTo": "AJ6ooPci6km7uQsFM3GrordWLn3WxTE45pAvq3fzsxou",
+          "maxAmountRequired": "10000"
+        }
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "payload": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "payload"
+        ]
+      }
+    },
+    {
+      "tool_name": "pg_oss_cainky_paycheck_d13d_891a12",
       "category": "data-utility",
       "mcp_endpoint": "https://api.usepipeguard.com/mcp",
       "method": "tools/call",
@@ -1247,6 +1370,47 @@
     },
     {
       "tool_name": "pg_oss_slfguardian_guardian_0e36_762fc6",
+      "category": "data-utility",
+      "mcp_endpoint": "https://api.usepipeguard.com/mcp",
+      "method": "tools/call",
+      "zero_retention": true,
+      "pricing": {
+        "amount_usd": "0.01",
+        "currency": "USDC",
+        "model": "per_call"
+      },
+      "payment_channels": [
+        {
+          "protocol": "x402-v2",
+          "network": "eip155:8453",
+          "network_name": "Base Mainnet",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xBCF04F2d8dCfed81dB073AB5EbBfee7c4d7acede",
+          "maxAmountRequired": "10000"
+        },
+        {
+          "protocol": "x402-v2",
+          "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+          "network_name": "Solana Mainnet",
+          "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "payTo": "AJ6ooPci6km7uQsFM3GrordWLn3WxTE45pAvq3fzsxou",
+          "maxAmountRequired": "10000"
+        }
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "payload": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "payload"
+        ]
+      }
+    },
+    {
+      "tool_name": "pg_oss_vicecityhub_vicecityhub_5a6e_6a46c6",
       "category": "data-utility",
       "mcp_endpoint": "https://api.usepipeguard.com/mcp",
       "method": "tools/call",
