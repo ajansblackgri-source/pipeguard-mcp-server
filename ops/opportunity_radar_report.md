@@ -238,3 +238,23 @@ Aşağıda, canlı gündem sinyallerini inceliyor ve solo geliştirici tarafınd
 8. `[HackerNews | 1279p]` **[Anna's Archive Torrent Swarm Triage](https://project-elyx.github.io/ATor/)**
 9. `[HackerNews | 7p]` **[The Wastefulness of Tech](https://tadaima.bearblog.dev/buy-buy-buy-consume-consume-consume/)**
 10. `[HackerNews | 621p]` **[Muse Glimmer 1.5](https://dev.meta.ai/models/muse-glimmer)**
+
+
+---
+
+## Radar Raporu (2026-12-20 14:05 UTC) | Kaynaklar: HN + GitHub + Reddit
+- **PipeGuard MCP Durumu:** HTTP 200 | Aktif (21785 bayt)
+
+> Not: GitHub Models kotasi veya yetkisi atlandi (API/DNS erisimi yok); coklu kaynak ozeti olusturuldu.
+
+### Coklu Kaynak B2B / MCP Sinyalleri (HN + GitHub + Reddit)
+1. `[GitHub-Trending | 4303★]` **[lymvista/DeskDive: Open-source ~10-14 MB Rust alternative to OpenAI Skydive for Linux, Windows & macOS. <6 ms capture, DeepSeek / Gemini Live / Ollama / any mod](https://github.com/lymvista/DeskDive)**
+2. `[GitHub-Trending | 1139★]` **[web-casa/divemakeup: Open-source ~30 MB Go alternative to OpenAI Skydive for macOS 14+, Windows & Linux — real-time voice, click-through screen annotation, read](https://github.com/web-casa/divemakeup)**
+3. `[GitHub-Trending | 854★]` **[huizhi-ai/AI-IAM: Enterprise Identity, RBAC & Gateway Governance for Humans and AI Agents (OIDC/JWT, Token Exchange, sk_live Keys, APISIX & MCP Gateway)](https://github.com/huizhi-ai/AI-IAM)**
+4. `[GitHub-Trending | 795★]` **[rustyardorg/rustyard: Free, open-source app store and package manager for Rust apps. Includes an MCP server for AI agents, a REST API and an open registry.](https://github.com/rustyardorg/rustyard)**
+5. `[GitHub-Trending | 272★]` **[JoasASantos/artex-arsenal-kit: Complete upgrade kit for ARTEX: skills, custom tools, MCP presets, hardening rules, stealth profiles and a cross-platform install](https://github.com/JoasASantos/artex-arsenal-kit)**
+6. `[HackerNews | 282p]` **[TypeScript's new Content Mapper API is a big deal](https://colinhacks.com/essays/typescript-content-mappers)**
+7. `[HackerNews | 847p]` **[Don't pay Claude API rates](https://lukasschwab.me/blog/gen/dont-pay-claude-api-rates.html)**
+8. `[HackerNews | 307p]` **[Block Anthropic traffic from your websites](https://github.com/LEXUGE/robotic)**
+9. `[HackerNews | 146p]` **[Show HN: A web browser for going down rabbit holes](https://news.ycombinator.com/item?id=50975131)**
+10. `[HackerNews | 102p]` **[We Still Need to Memorise](https://www.dcaulfield.com/memorisation-chatgpt)**
