@@ -5,9 +5,9 @@
   ],
   "last_health_check": {
     "endpoint": "https://api.usepipeguard.com/mcp",
-    "checked_at": "2026-12-20T11:28:30.432860+00:00",
+    "checked_at": "2026-12-20T16:38:58.885951+00:00",
     "tools_list_status": 200,
-    "latency_ms": 763.2,
+    "latency_ms": 1454.8,
     "retention_header": "n/a",
     "tools_list_ok": true,
     "dmarc_pass": true,
@@ -15,7 +15,10 @@
   },
   "last_pr_status": {
     "pr_number": 22885,
-    "error": "HTTP Error 503: Service Unavailable"
+    "state": "open",
+    "merged": false,
+    "mergeable_state": "clean",
+    "comments": 1
   },
   "last_article_date": "2026-12-15",
   "notes": [
