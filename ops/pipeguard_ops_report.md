@@ -1,6 +1,6 @@
 # PipeGuard Autonomous Ops Report
-- **Timestamp (UTC):** 2026-12-20T16:39:02.499523+00:00
-- **MCP Endpoint:** `https://api.usepipeguard.com/mcp` | `tools_list_ok=True` | `latency_ms=1454.8` | `dmarc_pass=True`
+- **Timestamp (UTC):** 2026-12-20T20:58:43.596910+00:00
+- **MCP Endpoint:** `https://api.usepipeguard.com/mcp` | `tools_list_ok=True` | `latency_ms=782.8` | `dmarc_pass=True`
 - **GitHub PR #22885:** `{'pr_number': 22885, 'state': 'open', 'merged': False, 'mergeable_state': 'clean', 'comments': 1}`
 - **mcpservers.org:** `LIVE (HTTP 200)`
 - **Content Engine:** No article scheduled for this run.
@@ -31,7 +31,7 @@
     ]
   }
 }):*
-- MCP health (`https://api.usepipeguard.com/mcp`): `tools_list_ok=True`, `latency_ms=1454.8`, `dmarc_pass=True`.
+- MCP health (`https://api.usepipeguard.com/mcp`): `tools_list_ok=True`, `latency_ms=782.8`, `dmarc_pass=True`.
 - PR #22885 status: `state=open`, `merged=False`.
 - Directory & content engine: `mcpservers.org=LIVE (HTTP 200)`, `article=No article scheduled for this run.`.
 - Pending items: Update usepipeguard.com _dmarc TXT record to v=DMARC1; p=quarantine; pct=100; Submit 3rd n8n template (pipeguard-domain-tls-spf-dmarc-audit.json) using open slot.
