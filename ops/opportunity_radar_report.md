@@ -258,3 +258,23 @@ Aşağıda, canlı gündem sinyallerini inceliyor ve solo geliştirici tarafınd
 8. `[HackerNews | 307p]` **[Block Anthropic traffic from your websites](https://github.com/LEXUGE/robotic)**
 9. `[HackerNews | 146p]` **[Show HN: A web browser for going down rabbit holes](https://news.ycombinator.com/item?id=50975131)**
 10. `[HackerNews | 102p]` **[We Still Need to Memorise](https://www.dcaulfield.com/memorisation-chatgpt)**
+
+
+---
+
+## Radar Raporu (2026-12-21 17:37 UTC) | Kaynaklar: HN + GitHub + Reddit
+- **PipeGuard MCP Durumu:** HTTP 200 | Aktif (24843 bayt)
+
+> Not: GitHub Models kotasi veya yetkisi atlandi (API/DNS erisimi yok); coklu kaynak ozeti olusturuldu.
+
+### Coklu Kaynak B2B / MCP Sinyalleri (HN + GitHub + Reddit)
+1. `[GitHub-Trending | 4878★]` **[lymvista/DeskDive: Open-source ~10-14 MB Rust alternative to OpenAI Skydive for Linux, Windows & macOS. <6 ms capture, DeepSeek / Gemini Live / Ollama / any mod](https://github.com/lymvista/DeskDive)**
+2. `[GitHub-Trending | 1591★]` **[Sudhendra/pretrain-index: Markdown-first pre-training knowledge base & lite-graph: 354 specs, 1,450 edges, 24 frontier lab fleets, 1,104 live-verified sources, ](https://github.com/Sudhendra/pretrain-index)**
+3. `[GitHub-Trending | 1278★]` **[web-casa/divemakeup: Open-source ~30 MB Go alternative to OpenAI Skydive for macOS 14+, Windows & Linux — real-time voice, click-through screen annotation, read](https://github.com/web-casa/divemakeup)**
+4. `[GitHub-Trending | 916★]` **[huizhi-ai/AI-IAM: Enterprise Identity, RBAC & Gateway Governance for Humans and AI Agents (OIDC/JWT, Token Exchange, sk_live Keys, APISIX & MCP Gateway)](https://github.com/huizhi-ai/AI-IAM)**
+5. `[GitHub-Trending | 409★]` **[JoasASantos/artex-arsenal-kit: Complete upgrade kit for ARTEX: skills, custom tools, MCP presets, hardening rules, stealth profiles and a cross-platform install](https://github.com/JoasASantos/artex-arsenal-kit)**
+6. `[HackerNews | 96p]` **[4k malicious agent skills on skills.sh deliver a Windows infostealer](https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/)**
+7. `[HackerNews | 76p]` **[Pi Roam](https://pi.dev/roam)**
+8. `[HackerNews | 116p]` **[The Anti-Singularity](https://www.math.columbia.edu/~woit/wordpress/?p=16057)**
+9. `[HackerNews | 214p]` **[GPT‑Ada helps physicists make progress on decades-old problems](https://openai.com/index/gpt-ada-physics/)**
+10. `[HackerNews | 132p]` **[Darktable 5.8.0](https://www.darktable.org/2026/12/darktable-5.8.0-released/)**
