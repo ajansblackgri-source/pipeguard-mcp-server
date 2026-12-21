@@ -21,7 +21,7 @@ Validate EU & Türkiye e-invoices (UBL 2.1, Peppol, XRechnung, UBL-TR) **before 
 
 ## Quick API Usage (curl)
 ```bash
-curl -X POST [https://api.usepipeguard.com/v1/xml/parse](https://api.usepipeguard.com/v1/xml/parse) \
+curl -X POST https://api.usepipeguard.com/v1/xml/parse \
   -H "Authorization: Bearer YOUR_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{"xml_content": "<Invoice>...</Invoice>"}'
@@ -33,7 +33,7 @@ import base64, json, urllib.request
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
 
 def b64u_dec(s): return base64.urlsafe_b64decode(s + "=" * (-len(s) % 4))
-jwks = json.loads(urllib.request.urlopen("[https://api.usepipeguard.com/.well-known/jwks.json](https://api.usepipeguard.com/.well-known/jwks.json)").read())
+jwks = json.loads(urllib.request.urlopen("https://api.usepipeguard.com/.well-known/jwks.json").read())
 # jws = response["receipt"]["receipt_jws"]
 h_b64, p_b64, s_b64 = jws.split(".")
 hdr = json.loads(b64u_dec(h_b64))
