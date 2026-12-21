@@ -749,14 +749,9 @@ def _load_enriched_agent_card():
 from fastapi.openapi.utils import get_openapi
 
 def custom_openapi():
-    if app.openapi_schema:
-        return app.openapi_schema
-    schema = get_openapi(
-        title=app.title,
-        version=app.version,
-        description="PipeGuard API — zero-application-payload-persistence e-invoice preflight & cryptographic receipt verification.",
-        routes=app.routes,
-    )
+    app.openapi_schema = None
+    schema = _build_x402scan_openapi()
+    schema.setdefault("info", {})["description"] = "PipeGuard API — zero-application-payload-persistence e-invoice preflight & cryptographic receipt verification."
     schema.setdefault("components", {}).setdefault("securitySchemes", {})["BearerAuth"] = {
         "type": "http",
         "scheme": "bearer",
