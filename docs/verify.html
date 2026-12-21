@@ -21,6 +21,15 @@
   pre { white-space: pre-wrap; word-break: break-all; font-size: 0.8rem; margin: 8px 0 0; }
   .badge { display: inline-block; font-size: 0.75rem; padding: 2px 8px; border-radius: 999px; background: #1f2a38; color: #79c0ff; margin-left: 6px; }
 </style>
+<style id="pg-print-style">
+@media print {
+  body { background: #fff !important; color: #111 !important; margin: 0 !important; }
+  .card { background: #fff !important; border: 1px solid #333 !important; color: #111 !important; }
+  button, input[type="file"], .no-print { display: none !important; }
+}
+.cta-box { margin-top: 16px; padding: 14px; border-radius: 10px; border: 1px solid #243040; background: #0e1520; font-size: 0.88rem; }
+.cta-box a { color: #58a6ff; text-decoration: none; font-weight: 600; }
+</style>
 </head>
 <body>
   <h1>PipeGuard Receipt Verifier <span class="badge">Ed25519</span></h1>
@@ -164,6 +173,19 @@ document.getElementById("verifyBtn").addEventListener("click", async () => {
     showResult("bad", "VERIFICATION ERROR", String(err));
   }
 });
+</script>
+<div class="cta-box no-print">
+  <button type="button" onclick="copyShareLink()" style="margin-top:0;background:#1f6feb;">Copy Verification Link</button>
+  <button type="button" onclick="window.print()" style="margin-top:0;margin-left:8px;background:#30363d;">Print / Save Certificate</button>
+  <div style="margin-top:10px;">Need signed preflight receipts for your ERP or AI agent? <a href="https://usepipeguard.com/#pricing">Get a PipeGuard API Key</a></div>
+</div>
+<script>
+function copyShareLink() {
+  const kid = encodeURIComponent(document.getElementById("kid").value.trim());
+  const sha = encodeURIComponent(document.getElementById("sha256").value.trim());
+  const url = `${window.location.origin}${window.location.pathname}?kid=${kid}&sha256=${sha}`;
+  navigator.clipboard?.writeText(url);
+}
 </script>
 </body>
 </html>
