@@ -1,0 +1,13 @@
+# PipeGuard
+
+> Zero-disk, deterministic, fail-closed protocol validation API and MCP server with Ed25519-signed proof-only receipts.
+
+## Core Capabilities
+- **Zero-Disk Persistence:** Payloads (UBL/Peppol XML, IBAN, EAN-13 barcodes, DNS/DMARC records) are processed exclusively in RAM and purged immediately.
+- **Deterministic Fail-Closed:** If external validation sources time out, PipeGuard never issues probabilistic approvals. It halts safely with RFC 9457 error responses.
+- **Cryptographic Proof-Only Receipts:** Every verification returns a SHA-256 payload digest signed with Ed25519 (JWS), including ruleset version and expiration window.
+
+## Key Endpoints
+- API Verification: `POST https://api.usepipeguard.com/v1/verify`
+- Public Key (JWKS): `GET https://api.usepipeguard.com/.well-known/jwks.json`
+- Client-Side Verifier: `https://verify.usepipeguard.com/#<receipt_jws>`

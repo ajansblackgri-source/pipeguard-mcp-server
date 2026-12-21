@@ -31,5 +31,6 @@
     "index.js",
     "README.md",
     "LICENSE"
-  ]
+  ],
+  "mcpName": "io.github.ajansblackgri-source/pipeguard-mcp-server"
 }

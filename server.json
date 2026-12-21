@@ -1,0 +1,28 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.ajansblackgri-source/pipeguard-mcp-server",
+  "title": "PipeGuard MCP & x402 Server",
+  "description": "Zero-retention x402 MCP: security audits, EVM/Solana, UBL 2.1, XRechnung & GIB UBL-TR via USDC.",
+  "version": "0.2.3",
+  "repository": {
+    "url": "https://github.com/ajansblackgri-source/pipeguard-mcp-server",
+    "source": "github"
+  },
+  "websiteUrl": "https://usepipeguard.com",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.usepipeguard.com/mcp"
+    }
+  ],
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@voynich-x402/pipeguard-mcp-server",
+      "version": "1.0.5",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
