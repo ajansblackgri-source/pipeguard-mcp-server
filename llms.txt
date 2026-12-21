@@ -1,47 +1,22 @@
-# PipeGuard Zero-Retention MCP & x402 API
-> Autonomous RAM-only MCP tool server with multi-chain USDC micropayments (Base & Solana).
+# PipeGuard Zero-Retention MCP & x402 API (v5.0)
+> RAM-only preflight validation and Ed25519/JWS cryptographic receipt engine for ERP pipelines and AI agents (Base & Solana USDC x402-v2).
 
 ## Endpoints
+- Preflight API: https://api.usepipeguard.com
 - MCP JSON-RPC: https://api.usepipeguard.com/mcp
+- OpenAPI 3.1: https://api.usepipeguard.com/openapi.json
+- JWKS (Ed25519): https://api.usepipeguard.com/.well-known/jwks.json
+- Receipt Verifier: https://usepipeguard.com/verify
 - x402 Catalog: https://api.usepipeguard.com/x402/catalog.json
 - Well-Known x402: https://api.usepipeguard.com/.well-known/x402.json
 
-## Available Paid Tools (x402-v2)
-- `pg_market_signal_multi_chain_ba_dc40` [data-utility]: $0.01 USDC per call (Zero-Retention)
-- `pg_market_signal_zero_retention_2f76` [data-utility]: $0.01 USDC per call (Zero-Retention)
-- `pg_market_signal_zero_retention_4aae` [data-utility]: $0.01 USDC per call (Zero-Retention)
-- `pg_market_signal_zero_retention_51d6` [data-utility]: $0.01 USDC per call (Zero-Retention)
-- `pg_market_signal_zero_retention_54e1` [data-utility]: $0.01 USDC per call (Zero-Retention)
-- `pg_market_signal_zero_retention_6f99` [data-utility]: $0.01 USDC per call (Zero-Retention)
-- `pg_market_signal_zero_retention_7ad7` [data-utility]: $0.01 USDC per call (Zero-Retention)
-- `pg_market_signal_zero_retention_8396` [data-utility]: $0.01 USDC per call (Zero-Retention)
-- `pg_market_signal_zero_retention_9980` [data-utility]: $0.01 USDC per call (Zero-Retention)
-- `pg_market_signal_zero_retention_9ec3` [data-utility]: $0.01 USDC per call (Zero-Retention)
-- `pg_market_signal_zero_retention_b33e` [data-utility]: $0.01 USDC per call (Zero-Retention)
-- `pg_market_signal_zero_retention_bce7` [data-utility]: $0.01 USDC per call (Zero-Retention)
-- `pg_market_signal_zero_retention_c2d3` [data-utility]: $0.01 USDC per call (Zero-Retention)
-- `pg_market_signal_zero_retention_c49b` [data-utility]: $0.01 USDC per call (Zero-Retention)
-- `pg_market_signal_zero_retention_d159` [data-utility]: $0.01 USDC per call (Zero-Retention)
-- `pg_market_signal_zero_retention_dca6` [data-utility]: $0.01 USDC per call (Zero-Retention)
-- `pg_market_signal_zero_retention_ef5c` [data-utility]: $0.01 USDC per call (Zero-Retention)
-- `pg_market_signal_zero_retention_efce` [security-privacy]: $0.03 USDC per call (Zero-Retention)
-- `pg_market_signal_zero_retention_f56b` [data-utility]: $0.01 USDC per call (Zero-Retention)
-- `pg_market_signal_zero_retention_ff38` [data-utility]: $0.01 USDC per call (Zero-Retention)
-- `pg_onchain_wallet_rpc_preflight_523b41` [defi-quant]: $0.05 USDC per call (Zero-Retention)
-- `pg_oss_agentrootdev_agentroot_c56a_cd0902` [ai-agent-infra]: $0.02 USDC per call (Zero-Retention)
-- `pg_oss_astranl_astranl_588d_bf61d4` [data-utility]: $0.01 USDC per call (Zero-Retention)
-- `pg_oss_boowenchen_stellar_b99a_3cc926` [data-utility]: $0.01 USDC per call (Zero-Retention)
-- `pg_oss_cainky_paycheck_d13d_891a12` [data-utility]: $0.01 USDC per call (Zero-Retention)
-- `pg_oss_ccheez_referee_3b53_bd18b0` [data-utility]: $0.01 USDC per call (Zero-Retention)
-- `pg_oss_founden_suprsonic_83c0_505153` [data-utility]: $0.01 USDC per call (Zero-Retention)
-- `pg_oss_hours_plan_9328_08bf87` [data-utility]: $0.01 USDC per call (Zero-Retention)
-- `pg_oss_hristovdimitri_kristo_c332_4eea41` [data-utility]: $0.01 USDC per call (Zero-Retention)
-- `pg_oss_josher_base_9595_86b057` [data-utility]: $0.01 USDC per call (Zero-Retention)
-- `pg_oss_rachikachain_radhika_2dc0_0fb394` [data-utility]: $0.01 USDC per call (Zero-Retention)
-- `pg_oss_radarbg_radar_5e80_557288` [data-utility]: $0.01 USDC per call (Zero-Retention)
-- `pg_oss_renqtooo_mario_f6f6_3ccc2b` [data-utility]: $0.01 USDC per call (Zero-Retention)
-- `pg_oss_slfguardian_guardian_0e36_762fc6` [data-utility]: $0.01 USDC per call (Zero-Retention)
-- `pg_oss_vicecityhub_vicecityhub_5a6e_6a46c6` [data-utility]: $0.01 USDC per call (Zero-Retention)
-- `pg_oss_yaka_alphagate_fb2a_7a8b7f` [data-utility]: $0.01 USDC per call (Zero-Retention)
-- `pg_peppol_ubl_einvoice_validator_907dc5` [data-utility]: $0.01 USDC per call (Zero-Retention)
+## Consolidated Core x402 Tools (3)
+- `pg_peppol_ubl_einvoice_validator_907dc5` [e-invoice-preflight]: $0.01 USDC per call (Zero-Retention)
 - `pg_pre_flight_domain_security_check_3e8a81` [security-privacy]: $0.03 USDC per call (Zero-Retention)
+- `pg_onchain_wallet_rpc_preflight_523b41` [defi-quant]: $0.05 USDC per call (Zero-Retention)
+
+## Contract & Trust Guarantees
+- Auth & Errors: Fail-closed Bearer `pg_live_*` auth; RFC 9457 `application/problem+json` (`ERR_AUTH_MISSING_KEY` 401, `ERR_SCHEMA_VALIDATION` 422).
+- Replay Protection: `Idempotency-Key` TTL cache returns `X-Idempotency-Replayed: true` and the original `receipt_id` without extra ledger debit.
+- Receipts: Ed25519/JWS proof carrying `receipt_id`, `ruleset_version`, `ruleset_pinned`, `mode`, and `verify_url` (`https://usepipeguard.com/verify#kid=...&sha256=...`).
+- Scope Notice: Technical preflight consistency proof only; not a financial guarantee, statutory audit, or compliance certification.
