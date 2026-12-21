@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PipeGuard Receipt Verifier — Local Ed25519 Verification</title>
+<style>
+  :root { color-scheme: dark; }
+  body { font-family: system-ui, -apple-system, sans-serif; background: #0b0f14; color: #e6edf3; max-width: 720px; margin: 40px auto; padding: 0 20px; line-height: 1.5; }
+  .card { background: #121820; border: 1px solid #243040; border-radius: 12px; padding: 20px; margin-bottom: 16px; }
+  h1 { font-size: 1.35rem; margin: 0 0 6px; }
+  .sub { color: #8b949e; font-size: 0.9rem; margin: 0 0 18px; }
+  label { display: block; font-size: 0.85rem; color: #9fb1c1; margin: 12px 0 6px; }
+  input, textarea { width: 100%; box-sizing: border-box; background: #0b0f14; color: #e6edf3; border: 1px solid #30363d; border-radius: 8px; padding: 10px; font-family: ui-monospace, monospace; font-size: 0.85rem; }
+  textarea { min-height: 110px; resize: vertical; }
+  button { margin-top: 14px; background: #238636; color: #fff; border: 0; border-radius: 8px; padding: 10px 18px; font-weight: 600; cursor: pointer; }
+  button:hover { background: #2ea043; }
+  .ok { border-color: #238636; background: #0d1f12; color: #7ee787; }
+  .warn { border-color: #d29922; background: #221b0c; color: #e3b341; }
+  .bad { border-color: #da3633; background: #210e0e; color: #ff7b72; }
+  pre { white-space: pre-wrap; word-break: break-all; font-size: 0.8rem; margin: 8px 0 0; }
+  .badge { display: inline-block; font-size: 0.75rem; padding: 2px 8px; border-radius: 999px; background: #1f2a38; color: #79c0ff; margin-left: 6px; }
+</style>
+</head>
+<body>
+  <h1>PipeGuard Receipt Verifier <span class="badge">Ed25519</span></h1>
+  <p class="sub">No application-level payload persistence; payload content excluded from logs. Verification runs locally in your browser.</p>
+
+  <div class="card">
+    <label for="kid">Key ID (kid)</label>
+    <input id="kid" placeholder="pg-..." />
+
+    <label for="sha256">Expected Payload SHA-256</label>
+    <input id="sha256" placeholder="64-character hex digest" />
+
+    <label for="jws">Receipt JWS (EdDSA)</label>
+    <textarea id="jws" placeholder="eyJhbGciOiJFZERTQS..."></textarea>
+
+    <label for="file">Optional: Local file to compare SHA-256 (never leaves device)</label>
+    <input id="file" type="file" />
+
+    <button id="verifyBtn">Verify Cryptographically & Semantically</button>
+  </div>
+
+  <div id="result" class="card" style="display:none;"></div>
+
+<script>
+const JWKS_URL = "https://api.usepipeguard.com/.well-known/jwks.json";
+const EXPECTED_ISS = "https://api.usepipeguard.com";
+const params = new URLSearchParams(window.location.search);
+if (params.get("kid")) document.getElementById("kid").value = params.get("kid");
+if (params.get("sha256")) document.getElementById("sha256").value = params.get("sha256");
+
+function b64uToBytes(str) {
+  const b64 = str.replace(/-/g, "+").replace(/_/g, "/") + "=".repeat((4 - (str.length % 4)) % 4);
+  const bin = atob(b64);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return bytes;
+}
+
+async function sha256Hex(buffer) {
+  const hash = await crypto.subtle.digest("SHA-256", buffer);
+  return [...new Uint8Array(hash)].map(b => b.toString(16).padStart(2, "0")).join("");
+}
+
+function showResult(level, title, details) {
+  const el = document.getElementById("result");
+  el.style.display = "block";
+  el.className = "card " + level;
+  el.innerHTML = `<strong>${title}</strong><pre>${details}</pre>`;
+}
+
+document.getElementById("verifyBtn").addEventListener("click", async () => {
+  try {
+    const jws = document.getElementById("jws").value.trim();
+    const expectedKid = document.getElementById("kid").value.trim();
+    let expectedSha = document.getElementById("sha256").value.trim().toLowerCase();
+    const fileInput = document.getElementById("file");
+
+    let fileDigest = null;
+    if (fileInput.files && fileInput.files[0]) {
+      fileDigest = await sha256Hex(await fileInput.files[0].arrayBuffer());
+      if (!expectedSha) expectedSha = fileDigest;
+    }
+
+    if (!jws) {
+      if (fileDigest && expectedSha) {
+        const match = fileDigest === expectedSha;
+        return showResult(match ? "ok" : "bad", match ? "FILE SHA-256 MATCHES" : "FILE SHA-256 MISMATCH",
+          `expected: ${expectedSha}\nfile:     ${fileDigest}\n\nNote: Paste receipt_jws to verify Ed25519 signature and expiration.`);
+      }
+      return showResult("bad", "MISSING RECEIPT JWS", "Paste a receipt_jws token (or select a local file with an expected SHA-256).");
+    }
+
+    const parts = jws.split(".");
+    if (parts.length !== 3) return showResult("bad", "INVALID JWS FORMAT", "Expected 3 dot-separated parts.");
+
+    const header = JSON.parse(new TextDecoder().decode(b64uToBytes(parts[0])));
+    const payload = JSON.parse(new TextDecoder().decode(b64uToBytes(parts[1])));
+    const sig = b64uToBytes(parts[2]);
+
+    if (header.alg !== "EdDSA") {
+      return showResult("bad", "INVALID ALGORITHM", `Expected alg=EdDSA, got: ${header.alg}`);
+    }
+    if (expectedKid && header.kid !== expectedKid) {
+      return showResult("bad", "KEY ID MISMATCH", `URL/Input kid: ${expectedKid}\nJWS kid:       ${header.kid}`);
+    }
+
+    const jwksRes = await fetch(JWKS_URL, { cache: "no-store" });
+    if (!jwksRes.ok) return showResult("bad", "JWKS FETCH FAILED", `HTTP ${jwksRes.status} from ${JWKS_URL}`);
+    const jwks = await jwksRes.json();
+    const jwk = (jwks.keys || []).find(k => k.kid === header.kid);
+    if (!jwk) return showResult("bad", "UNKNOWN KEY ID", `kid ${header.kid} not found in live JWKS.`);
+
+    const key = await crypto.subtle.importKey("jwk", jwk, { name: "Ed25519" }, false, ["verify"]);
+    const signingInput = new TextEncoder().encode(`${parts[0]}.${parts[1]}`);
+    const validSig = await crypto.subtle.verify({ name: "Ed25519" }, key, sig, signingInput);
+    if (!validSig) return showResult("bad", "INVALID ED25519 SIGNATURE", `kid: ${header.kid}`);
+
+    // Semantic checks
+    const now = Math.floor(Date.now() / 1000);
+    const warnings = [];
+    if (payload.iss !== EXPECTED_ISS) warnings.push(`iss_mismatch: expected ${EXPECTED_ISS}, got ${payload.iss}`);
+    if (typeof payload.iat !== "number" || typeof payload.exp !== "number") warnings.push("missing_iat_or_exp");
+    if (typeof payload.nbf === "number" && now < payload.nbf) warnings.push(`not_yet_valid: nbf=${payload.nbf}`);
+    if (!payload.ruleset) warnings.push("missing_ruleset");
+    if (!payload.check_type) warnings.push("missing_check_type");
+    if (!payload.verdict) warnings.push("missing_verdict");
+
+    const isExpired = (typeof payload.exp === "number" && now > payload.exp);
+    if (expectedSha && payload.payload_sha256 !== expectedSha) {
+      return showResult("bad", "SIGNATURE VALID, SHA-256 MISMATCH", `expected: ${expectedSha}\nreceipt:  ${payload.payload_sha256}`);
+    }
+    if (fileDigest && payload.payload_sha256 !== fileDigest) {
+      return showResult("bad", "SIGNATURE VALID, FILE HASH MISMATCH", `file:    ${fileDigest}\nreceipt: ${payload.payload_sha256}`);
+    }
+
+    const report = {
+      signature_valid: true,
+      currently_valid: !isExpired && warnings.length === 0,
+      expired: isExpired,
+      kid: header.kid,
+      alg: header.alg,
+      iss: payload.iss,
+      ruleset: payload.ruleset,
+      check_type: payload.check_type,
+      verdict: payload.verdict,
+      iat: payload.iat ? new Date(payload.iat * 1000).toISOString() : null,
+      exp: payload.exp ? new Date(payload.exp * 1000).toISOString() : null,
+      payload_sha256: payload.payload_sha256,
+      file_sha256_checked: fileDigest ? "MATCH" : "not_provided",
+      semantic_warnings: warnings
+    };
+
+    if (isExpired) {
+      return showResult("warn", "SIGNATURE VALID — BUT RECEIPT EXPIRED", JSON.stringify(report, null, 2));
+    }
+    if (warnings.length > 0) {
+      return showResult("warn", "SIGNATURE VALID — SEMANTIC WARNINGS", JSON.stringify(report, null, 2));
+    }
+    showResult("ok", "VERIFIED — AUTHENTIC & CURRENTLY VALID RECEIPT", JSON.stringify(report, null, 2));
+  } catch (err) {
+    showResult("bad", "VERIFICATION ERROR", String(err));
+  }
+});
+</script>
+</body>
+</html>
