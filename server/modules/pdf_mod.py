@@ -97,6 +97,14 @@ def build_invoice_pdf_bytes(req: InvoicePdfReq) -> tuple[bytes, dict]:
     pdf.set_font("Helvetica", "", 8)
     pdf.cell(0, 5, f"Generated deterministically by PipeGuard (usepipeguard.com) at {datetime.now(timezone.utc).isoformat()}", align="C")
 
+    prev_apb = pdf.auto_page_break
+    pdf.set_auto_page_break(auto=False)
+    pdf.set_y(-14)
+    pdf.set_font("Helvetica", "I", 7)
+    pdf.set_text_color(110, 110, 110)
+    pdf.cell(0, 6, "Verified by PipeGuard (Ed25519 - no-application-payload-persistence) | Verify: https://usepipeguard.com/verify", align="C")
+    pdf.set_text_color(0, 0, 0)
+    pdf.set_auto_page_break(auto=prev_apb, margin=15)
     raw_bytes = bytes(pdf.output())
     totals = {"subtotal": round(subtotal, 2), "tax_total": round(tax_total, 2), "grand_total": grand_total, "currency": req.currency}
     return raw_bytes, totals
