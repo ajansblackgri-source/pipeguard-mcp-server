@@ -232,10 +232,57 @@ function parseGibUblTr(xml) {
   };
 }
 
-function checkTlsCertificate(domain, timeoutMs = 5000) {
+
+function isPrivateOrReservedIp(ip) {
+  const normalized = String(ip || "").toLowerCase().trim();
+  if (normalized === "::1" || normalized.startsWith("fe80:") || normalized.startsWith("fc") || normalized.startsWith("fd")) {
+    return true;
+  }
+  const v4 = normalized.startsWith("::ffff:") ? normalized.slice(7) : normalized;
+  const parts = v4.split(".").map(Number);
+  if (parts.length !== 4 || parts.some((n) => Number.isNaN(n) || n < 0 || n > 255)) {
+    return false;
+  }
+  const [a, b] = parts;
+  return (
+    a === 0 ||
+    a === 10 ||
+    a === 127 ||
+    (a === 169 && b === 254) ||
+    (a === 172 && b >= 16 && b <= 31) ||
+    (a === 192 && b === 168) ||
+    a >= 224
+  );
+}
+
+async function resolvePublicHostIp(domain) {
+  const records = await dns.lookup(domain, { all: true });
+  if (!records || records.length === 0) {
+    throw new Error("ERR_GUARD_FAIL_CLOSED: DNS resolution returned no addresses.");
+  }
+  for (const r of records) {
+    if (isPrivateOrReservedIp(r.address)) {
+      throw new Error("ERR_SSRF_BLOCKED: Private or reserved IP targets are prohibited.");
+    }
+  }
+  return records[0].address;
+}
+
+async function safeDnsResolve(fn, fallbackCodes = ["ENODATA", "ENOTFOUND"]) {
+  try {
+    return { ok: true, data: await fn() };
+  } catch (err) {
+    if (fallbackCodes.includes(err?.code)) {
+      return { ok: true, data: [] };
+    }
+    return { ok: false, error: err?.code || err?.message || "DNS_ERROR" };
+  }
+}
+
+function checkTlsCertificate(domain, timeoutMs = 5000, resolvedIp = null) {
   return new Promise((resolve) => {
     const socket = tls.connect(
-      { host: domain, port: 443, servername: domain, rejectUnauthorized: false },
+      { host: resolvedIp || domain, port: 443, servername: domain, rejectUnauthorized: false },
       () => {
         const cert = socket.getPeerCertificate();
         const authorized = socket.authorized;
@@ -279,12 +326,19 @@ async function auditDomainSecurity(rawDomain) {
     throw new Error("Invalid domain name provided.");
   }
 
-  const [rootTxt, dmarcTxt, mxRecords, tlsInfo] = await Promise.all([
-    dns.resolveTxt(domain).catch(() => []),
-    dns.resolveTxt(`_dmarc.${domain}`).catch(() => []),
-    dns.resolveMx(domain).catch(() => []),
-    checkTlsCertificate(domain),
+  const safeIp = await resolvePublicHostIp(domain);
+  const [rootTxtRes, dmarcTxtRes, mxRes, tlsInfo] = await Promise.all([
+    safeDnsResolve(() => dns.resolveTxt(domain)),
+    safeDnsResolve(() => dns.resolveTxt(`_dmarc.${domain}`)),
+    safeDnsResolve(() => dns.resolveMx(domain)),
+    checkTlsCertificate(domain, 5000, safeIp),
   ]);
+  if (!rootTxtRes.ok || !dmarcTxtRes.ok || !mxRes.ok) {
+    throw new Error("ERR_GUARD_FAIL_CLOSED: Upstream DNS verification unavailable.");
+  }
+  const rootTxt = rootTxtRes.data;
+  const dmarcTxt = dmarcTxtRes.data;
+  const mxRecords = mxRes.data;
 
   const flatRootTxt = rootTxt.map((chunks) => chunks.join(""));
   const flatDmarcTxt = dmarcTxt.map((chunks) => chunks.join(""));
