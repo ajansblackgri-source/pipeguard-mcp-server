@@ -97,6 +97,7 @@ LANDING_HTML = f"""<!DOCTYPE html>
       <a href="/legal/tos" style="color:#38bdf8;text-decoration:none;">B2B ToS</a>
       <a href="/v1/export" style="color:#38bdf8;text-decoration:none;">EU Data Act Export</a>
       <a href="https://mcprush.com" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;"><img src="https://img.shields.io/badge/mcprush_Security-Grade_A-10b981?style=flat-square" alt="mcprush Security Grade A" height="20"></a>
+      <span style="color:#94a3b8;">· RFC 9457 &amp; Idempotency-Key</span>
     </div>
   </div>
 
@@ -122,7 +123,7 @@ LANDING_HTML = f"""<!DOCTYPE html>
 
   <section id="pricing">
     <h2>Unified API Plans</h2>
-    <p class="sub" style="margin:0 0 20px;text-align:left;">Every plan unlocks all active modules under one Bearer key with SHA-256 cryptographic delivery receipts.</p>
+    <p class="sub" style="margin:0 0 20px;text-align:left;">Every plan unlocks all active modules under one Bearer key with Idempotency-Key replay protection, RFC 9457 error contracts, and SHA-256 cryptographic delivery receipts (<a href="/verify">verify receipt</a>).</p>
     <div class="grid">
       <div class="card">
         <h3>Starter</h3>
@@ -182,7 +183,7 @@ LANDING_HTML = f"""<!DOCTYPE html>
     <div>
       <a href="/guides/peppol-ubl-xml-to-json-n8n" style="color:var(--muted);margin-right:14px;">XML Guide</a>
       <a href="/guides/dmarc-spf-ssl-monitoring-agencies" style="color:var(--muted);margin-right:14px;">DMARC/SSL Guide</a>
-      <a href="/guides/cron-dead-mans-switch-monitoring" style="color:var(--muted);margin-right:14px;">Cron Guide</a> · <a href="/privacy" style="color:var(--muted);margin:0 14px;">Privacy</a> · <a href="/terms" style="color:var(--muted);margin:0 14px;">Terms</a> · <a href="mailto:support@usepipeguard.com" style="color:var(--muted);margin-left:14px;">Support</a>
+      <a href="/guides/cron-dead-mans-switch-monitoring" style="color:var(--muted);margin-right:14px;">Cron Guide</a> · <a href="/verify" style="color:var(--muted);margin:0 14px;">Verify Receipt</a> · <a href="https://api.usepipeguard.com/openapi.json" style="color:var(--muted);margin:0 14px;">OpenAPI</a> · <a href="/privacy" style="color:var(--muted);margin:0 14px;">Privacy</a> · <a href="/terms" style="color:var(--muted);margin:0 14px;">Terms</a> · <a href="mailto:support@usepipeguard.com" style="color:var(--muted);margin-left:14px;">Support</a>
     </div>
   </footer>
 </div>
