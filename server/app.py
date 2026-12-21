@@ -745,3 +745,30 @@ def _load_enriched_agent_card():
         except Exception:
             pass
     return {"status": "ok"}
+
+from fastapi.openapi.utils import get_openapi
+
+def custom_openapi():
+    if app.openapi_schema:
+        return app.openapi_schema
+    schema = get_openapi(
+        title=app.title,
+        version=app.version,
+        description="PipeGuard API — zero-application-payload-persistence e-invoice preflight & cryptographic receipt verification.",
+        routes=app.routes,
+    )
+    schema.setdefault("components", {}).setdefault("securitySchemes", {})["BearerAuth"] = {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "API Key",
+        "description": "Polar license / PipeGuard API key required on all /v1/* endpoints.",
+    }
+    for path, methods in schema.get("paths", {}).items():
+        if path.startswith("/v1/"):
+            for m in methods.values():
+                if isinstance(m, dict):
+                    m.setdefault("security", [{"BearerAuth": []}])
+    app.openapi_schema = schema
+    return schema
+
+app.openapi = custom_openapi
