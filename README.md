@@ -42,3 +42,8 @@ pub = Ed25519PublicKey.from_public_bytes(b64u_dec(jwk["x"]))
 pub.verify(b64u_dec(s_b64), f"{h_b64}.{p_b64}".encode())
 print("VALID RECEIPT:", json.loads(b64u_dec(p_b64)))
 ```
+
+## v5.0 Idempotency, Replay & RFC 9457 Errors
+- Send `Idempotency-Key` on paid `/v1/*` requests. Repeating the key within TTL returns `200 OK`, `X-Idempotency-Replayed: true`, and the original `receipt_id` without extra ledger debit.
+- Errors follow RFC 9457 (`application/problem+json`), including `ERR_AUTH_MISSING_KEY` (401) and `ERR_SCHEMA_VALIDATION` (422).
+- Receipts carry `receipt_id`, `ruleset_version`, `ruleset_pinned`, `mode`, and fragment-based `verify_url` (`https://usepipeguard.com/verify#kid=...&sha256=...`).
