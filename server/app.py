@@ -762,7 +762,7 @@ def custom_openapi():
         if path.startswith("/v1/"):
             for m in methods.values():
                 if isinstance(m, dict):
-                    m.setdefault("security", [{"BearerAuth": []}])
+                    m["security"] = [{"BearerAuth": []}]
     app.openapi_schema = schema
     return schema
 
