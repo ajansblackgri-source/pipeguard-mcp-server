@@ -22,7 +22,23 @@ from modules.mcp_mod import router as mcp_router
 from modules.ops_mod import router as ops_router
 from modules.seo_mod import router as seo_router
 
+async def _iter_body_async(body_iterator):
+    if hasattr(body_iterator, "__aiter__"):
+        async for chunk in body_iterator:
+            yield chunk
+        return
+    for chunk in body_iterator:
+        yield chunk
+
+async def _collect_body_async(body_iterator):
+    if hasattr(body_iterator, "__aiter__"):
+        return [chunk async for chunk in body_iterator]
+    return list(body_iterator)
+
 app = FastAPI(title="PipeGuard Global API", version="1.4.0", docs_url="/docs")
+from rfc9457_mod import register_rfc9457_handlers, problem_response
+register_rfc9457_handlers(app)
+# === RFC9457_WIRED ===
 
 @app.middleware("http")
 async def _handle_head_requests(request, call_next):
@@ -172,12 +188,54 @@ async def auth_before_validation_mw(request: Request, call_next):
         auth = request.headers.get("authorization")
         if not auth or not auth.lower().startswith("bearer ") or len(auth.split(" ", 1)[1].strip()) == 0:
             from fastapi.responses import JSONResponse
-            return JSONResponse(
+            _d = paywall_detail("missing_api_key", "API key required. Subscribe to get an instant Polar license key.")
+            return problem_response(
+                request=request,
                 status_code=401,
-                content={"detail": paywall_detail("missing_api_key", "API key required. Subscribe to get an instant Polar license key.")},
+                code="ERR_AUTH_MISSING_KEY",
+                title="PipeGuard Guardrail Response",
+                detail=_d["message"],
+                extensions={k: v for k, v in _d.items() if k not in {"error", "message"}},
             )
     return await call_next(request)
 
+
+import threading, time as _time
+_IDEMP_LOCK = threading.Lock()
+_IDEMP_CACHE: dict[tuple[str, str], tuple[float, dict]] = {}
+_IDEMP_TTL_SEC = 600
+_IDEMP_MAX = 4096
+
+def idempotency_lookup(account_id: str, idem_key: str | None) -> dict | None:
+    if not idem_key:
+        return None
+    now = _time.monotonic()
+    k = (account_id, idem_key.strip())
+    with _IDEMP_LOCK:
+        entry = _IDEMP_CACHE.get(k)
+        if not entry:
+            return None
+        exp, payload = entry
+        if exp < now:
+            _IDEMP_CACHE.pop(k, None)
+            return None
+        return dict(payload)
+
+def idempotency_store(account_id: str, idem_key: str | None, payload: dict) -> None:
+    if not idem_key:
+        return
+    now = _time.monotonic()
+    k = (account_id, idem_key.strip())
+    with _IDEMP_LOCK:
+        if len(_IDEMP_CACHE) >= _IDEMP_MAX:
+            expired = [ek for ek, (exp, _) in _IDEMP_CACHE.items() if exp < now]
+            for ek in expired[:512]:
+                _IDEMP_CACHE.pop(ek, None)
+            if len(_IDEMP_CACHE) >= _IDEMP_MAX:
+                oldest = next(iter(_IDEMP_CACHE))
+                _IDEMP_CACHE.pop(oldest, None)
+        _IDEMP_CACHE[k] = (now + _IDEMP_TTL_SEC, dict(payload))
+# === RAM_IDEMPOTENCY_GUARD ===
 def verify_and_consume(authorization: str | None, module_code: str, units: int = 1):
     if not authorization or not authorization.startswith("Bearer "):
         raise HTTPException(status_code=401, detail=paywall_detail("missing_api_key", "API key required. Subscribe to get an instant Polar license key."))
@@ -298,7 +356,14 @@ async def lemonsqueezy_webhook(request: Request, x_signature: str | None = Heade
         if raw_key:
             await dispatch_alert("email", email, "subscription.activated", {
                 "plan": tier.upper(),
+                "plan_tier": tier,
+                "account_id": acc_id,
                 "api_key": raw_key,
+                "auth_header": f"Bearer {raw_key}",
+                "endpoint": "https://api.usepipeguard.com/v1/xml/parse",
+                "idempotency_header": "Idempotency-Key",
+                "verify_url": "https://usepipeguard.com/verify",
+                "openapi_url": "https://api.usepipeguard.com/openapi.json",
                 "docs_url": "https://api.usepipeguard.com/docs"
             })
         return {"ok": True, "action": "activated", "account_id": acc_id}
@@ -465,7 +530,7 @@ async def pipeguard_x402_payment_gate(request: Request, call_next):
                 # 1. tools/list: Mevcut araclara dinamik fabrika araclarini (pg_*) ekle
                 if method == "tools/list":
                     resp = await call_next(request)
-                    chunks = [chunk async for chunk in resp.body_iterator]
+                    chunks = await _collect_body_async(resp.body_iterator)
                     raw_body = b"".join(chunks).decode("utf-8", errors="ignore")
                     try:
                         data = json.loads(raw_body)
@@ -548,7 +613,7 @@ async def pipeguard_favicon():
     svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0052FF"/><path d="M32 12L48 20V34C48 44 40 50 32 53C24 50 16 44 16 34V20L32 12Z" fill="#10B981"/></svg>'
     return Response(content=svg, media_type="image/svg+xml")
 
-@app.api_route("/x402/tools/{tool_name}", methods=["GET", "POST"])
+@app.api_route("/x402/tools/{tool_name}", methods=["GET", "POST"], operation_id="x402_tool_dispatch_any", include_in_schema=False)
 async def x402_direct_tool_endpoint(tool_name: str, request: Request, payload: str = ""):
     import sys, importlib.util
     if "/opt/jarviscore/factory" not in sys.path:
