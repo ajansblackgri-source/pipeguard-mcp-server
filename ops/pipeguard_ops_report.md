@@ -1,6 +1,6 @@
 # PipeGuard Autonomous Ops Report
-- **Timestamp (UTC):** 2026-12-22T05:45:09.094591+00:00
-- **MCP Endpoint:** `https://api.usepipeguard.com/mcp` | `tools_list_ok=True` | `latency_ms=685.3` | `dmarc_pass=True`
+- **Timestamp (UTC):** 2026-12-22T13:18:45.730246+00:00
+- **MCP Endpoint:** `https://api.usepipeguard.com/mcp` | `tools_list_ok=True` | `latency_ms=646.9` | `dmarc_pass=True`
 - **GitHub PR #22885:** `{'pr_number': 22885, 'state': 'open', 'merged': False, 'mergeable_state': 'clean', 'comments': 1}`
 - **mcpservers.org:** `LIVE (HTTP 200)`
 - **Content Engine:** No article scheduled for this run.
@@ -17,10 +17,10 @@
         "reason": "API_KEY_SERVICE_BLOCKED",
         "domain": "googleapis.com",
         "metadata": {
-          "apiName": "aiplatform.googleapis.com",
-          "methodName": "google.cloud.aiplatform.v1.PredictionService.GenerateContent",
+          "service": "aiplatform.googleapis.com",
           "consumer": "projects/852932602255",
-          "service": "aiplatform.googleapis.com"
+          "apiName": "aiplatform.googleapis.com",
+          "methodName": "google.cloud.aiplatform.v1.PredictionService.GenerateContent"
         }
       },
       {
@@ -31,7 +31,7 @@
     ]
   }
 }):*
-- MCP health (`https://api.usepipeguard.com/mcp`): `tools_list_ok=True`, `latency_ms=685.3`, `dmarc_pass=True`.
+- MCP health (`https://api.usepipeguard.com/mcp`): `tools_list_ok=True`, `latency_ms=646.9`, `dmarc_pass=True`.
 - PR #22885 status: `state=open`, `merged=False`.
 - Directory & content engine: `mcpservers.org=LIVE (HTTP 200)`, `article=No article scheduled for this run.`.
 - Pending items: Update usepipeguard.com _dmarc TXT record to v=DMARC1; p=quarantine; pct=100; Submit 3rd n8n template (pipeguard-domain-tls-spf-dmarc-audit.json) using open slot.
