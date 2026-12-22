@@ -278,3 +278,23 @@ Aşağıda, canlı gündem sinyallerini inceliyor ve solo geliştirici tarafınd
 8. `[HackerNews | 116p]` **[The Anti-Singularity](https://www.math.columbia.edu/~woit/wordpress/?p=16057)**
 9. `[HackerNews | 214p]` **[GPT‑Ada helps physicists make progress on decades-old problems](https://openai.com/index/gpt-ada-physics/)**
 10. `[HackerNews | 132p]` **[Darktable 5.8.0](https://www.darktable.org/2026/12/darktable-5.8.0-released/)**
+
+
+---
+
+## Radar Raporu (2026-12-22 15:35 UTC) | Kaynaklar: HN + GitHub + Reddit
+- **PipeGuard MCP Durumu:** HTTP 200 | Aktif (7249 bayt)
+
+> Not: GitHub Models kotasi veya yetkisi atlandi (API/DNS erisimi yok); coklu kaynak ozeti olusturuldu.
+
+### Coklu Kaynak B2B / MCP Sinyalleri (HN + GitHub + Reddit)
+1. `[GitHub-Trending | 1718★]` **[Sudhendra/pretrain-index: Markdown-first pre-training knowledge base & lite-graph: 354 specs, 1,450 edges, 24 frontier lab fleets, 1,104 live-verified sources, ](https://github.com/Sudhendra/pretrain-index)**
+2. `[GitHub-Trending | 1346★]` **[web-casa/divemakeup: Open-source ~30 MB Go alternative to OpenAI Skydive for macOS 14+, Windows & Linux — real-time voice, click-through screen annotation, read](https://github.com/web-casa/divemakeup)**
+3. `[GitHub-Trending | 921★]` **[huizhi-ai/AI-IAM: Enterprise Identity, RBAC & Gateway Governance for Humans and AI Agents (OIDC/JWT, Token Exchange, sk_live Keys, APISIX & MCP Gateway)](https://github.com/huizhi-ai/AI-IAM)**
+4. `[GitHub-Trending | 578★]` **[JoasASantos/artex-arsenal-kit: Complete upgrade kit for ARTEX: skills, custom tools, MCP presets, hardening rules, stealth profiles and a cross-platform install](https://github.com/JoasASantos/artex-arsenal-kit)**
+5. `[GitHub-Trending | 427★]` **[gmidave/ai-motion-studio: All-in-one AI motion graphics & 3D studio toolkit — 38 open-source video, 3D, CAD, voice & audio tools wired for coding agents. By @GM](https://github.com/gmidave/ai-motion-studio)**
+6. `[HackerNews | 1259p]` **[Claude won't finish an XSS audit on my own website without “Defense Access”](https://www.comentr.com/aiml/01MAE52ZVHW781P059B8JC3B27)**
+7. `[HackerNews | 212p]` **[Bosch launches official heat pump APIs for local and remote access](https://developer.bosch-homecomfortgroup.com/)**
+8. `[HackerNews | 872p]` **[Upload your agent logs to accelerate open-source LLM research](https://commontraces.org/)**
+9. `[HackerNews | 242p]` **[Linux on Apple Silicon M1-M6](https://aurorasilicon.org/)**
+10. `[HackerNews | 150p]` **[Endometriosis: A Cancer-Like Phenomenon](https://www.intechopen.com/chapters/1241764)**
