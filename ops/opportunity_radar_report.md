@@ -298,3 +298,23 @@ Aşağıda, canlı gündem sinyallerini inceliyor ve solo geliştirici tarafınd
 8. `[HackerNews | 872p]` **[Upload your agent logs to accelerate open-source LLM research](https://commontraces.org/)**
 9. `[HackerNews | 242p]` **[Linux on Apple Silicon M1-M6](https://aurorasilicon.org/)**
 10. `[HackerNews | 150p]` **[Endometriosis: A Cancer-Like Phenomenon](https://www.intechopen.com/chapters/1241764)**
+
+
+---
+
+## Radar Raporu (2026-12-23 15:32 UTC) | Kaynaklar: HN + GitHub + Reddit
+- **PipeGuard MCP Durumu:** HTTP 200 | Aktif (8400 bayt)
+
+> Not: GitHub Models kotasi veya yetkisi atlandi (API/DNS erisimi yok); coklu kaynak ozeti olusturuldu.
+
+### Coklu Kaynak B2B / MCP Sinyalleri (HN + GitHub + Reddit)
+1. `[GitHub-Trending | 1756★]` **[Sudhendra/pretrain-index: Markdown-first pre-training knowledge base & lite-graph: 354 specs, 1,450 edges, 24 frontier lab fleets, 1,104 live-verified sources, ](https://github.com/Sudhendra/pretrain-index)**
+2. `[GitHub-Trending | 1380★]` **[web-casa/divemakeup: Open-source ~30 MB Go alternative to OpenAI Skydive for macOS 14+, Windows & Linux — real-time voice, click-through screen annotation, read](https://github.com/web-casa/divemakeup)**
+3. `[GitHub-Trending | 685★]` **[JoasASantos/artex-arsenal-kit: Complete upgrade kit for ARTEX: skills, custom tools, MCP presets, hardening rules, stealth profiles and a cross-platform install](https://github.com/JoasASantos/artex-arsenal-kit)**
+4. `[GitHub-Trending | 512★]` **[vunokfertoas/artex: artex: an AI autonomous penetration-testing system — self-hosted, model-agnostic, MCP tool ecosystem, evidence-driven finding reports, one-c](https://github.com/vunokfertoas/artex)**
+5. `[GitHub-Trending | 502★]` **[binkljinokef/rea: rea: reverse engineer anything — from app behavior to native binaries, with claude-code / dsh / mcp / cli integration, Android / Linux / Windo](https://github.com/binkljinokef/rea)**
+6. `[HackerNews | 239p]` **[Undocumented Hacker News Features](https://github.com/minimaxir/hacker-news-undocumented)**
+7. `[HackerNews | 85p]` **[Show HN: Inferrax – Rust and Metal 4.1 LLM engine running 95B MoE in 23 GiB](https://github.com/erfanzar/inferrex)**
+8. `[HackerNews | 1043p]` **[Tell HN: Claude Is Stopping My Everything](https://news.ycombinator.com/item?id=51019938)**
+9. `[HackerNews | 23p]` **[Is Technological Stagnation Behind Construction's Poor Productivity?](https://www.construction-physics.com/p/is-technological-stagnation-behind)**
+10. `[HackerNews | 76p]` **[GLM-5.4 Weights Released](https://huggingface.co/zai-org/GLM-5.4)**
