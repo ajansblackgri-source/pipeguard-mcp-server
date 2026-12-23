@@ -5,9 +5,9 @@
   ],
   "last_health_check": {
     "endpoint": "https://api.usepipeguard.com/mcp",
-    "checked_at": "2026-12-23T04:22:43.443376+00:00",
+    "checked_at": "2026-12-23T12:57:42.965210+00:00",
     "tools_list_status": 200,
-    "latency_ms": 515.5,
+    "latency_ms": 695.9,
     "retention_header": "n/a",
     "tools_list_ok": true,
     "dmarc_pass": true,
@@ -17,7 +17,7 @@
     "pr_number": 22885,
     "state": "open",
     "merged": false,
-    "mergeable_state": "unknown",
+    "mergeable_state": "clean",
     "comments": 1
   },
   "last_article_date": "2026-12-15",
