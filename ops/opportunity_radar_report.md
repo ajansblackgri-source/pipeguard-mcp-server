@@ -318,3 +318,23 @@ Aşağıda, canlı gündem sinyallerini inceliyor ve solo geliştirici tarafınd
 8. `[HackerNews | 1043p]` **[Tell HN: Claude Is Stopping My Everything](https://news.ycombinator.com/item?id=51019938)**
 9. `[HackerNews | 23p]` **[Is Technological Stagnation Behind Construction's Poor Productivity?](https://www.construction-physics.com/p/is-technological-stagnation-behind)**
 10. `[HackerNews | 76p]` **[GLM-5.4 Weights Released](https://huggingface.co/zai-org/GLM-5.4)**
+
+
+---
+
+## Radar Raporu (2026-12-24 15:27 UTC) | Kaynaklar: HN + GitHub + Reddit
+- **PipeGuard MCP Durumu:** HTTP 200 | Aktif (9548 bayt)
+
+> Not: GitHub Models kotasi veya yetkisi atlandi (API/DNS erisimi yok); coklu kaynak ozeti olusturuldu.
+
+### Coklu Kaynak B2B / MCP Sinyalleri (HN + GitHub + Reddit)
+1. `[GitHub-Trending | 1791★]` **[Sudhendra/pretrain-index: Markdown-first pre-training knowledge base & lite-graph: 354 specs, 1,450 edges, 24 frontier lab fleets, 1,104 live-verified sources, ](https://github.com/Sudhendra/pretrain-index)**
+2. `[GitHub-Trending | 713★]` **[JoasASantos/artex-arsenal-kit: Complete upgrade kit for ARTEX: skills, custom tools, MCP presets, hardening rules, stealth profiles and a cross-platform install](https://github.com/JoasASantos/artex-arsenal-kit)**
+3. `[GitHub-Trending | 512★]` **[vunokfertoas/artex: artex: an AI autonomous penetration-testing system — self-hosted, model-agnostic, MCP tool ecosystem, evidence-driven finding reports, one-c](https://github.com/vunokfertoas/artex)**
+4. `[GitHub-Trending | 503★]` **[binkljinokef/rea: rea: reverse engineer anything — from app behavior to native binaries, with claude-code / dsh / mcp / cli integration, Android / Linux / Windo](https://github.com/binkljinokef/rea)**
+5. `[GitHub-Trending | 289★]` **[nekt0/free-trading-apis: OpenTape — 42 free trading API endpoints from 12 providers. Track forecasts for 20 crypto markets, backtest six spot strategies with ad](https://github.com/nekt0/free-trading-apis)**
+6. `[HackerNews | 179p]` **[Samsung moves SmartThings API access behind paywall](https://community.smartthings.com/t/changes-to-the-smartthings-integration-for-home-assistant-what-s-happening-and-what-you-need-to-do/311942)**
+7. `[HackerNews | 817p]` **[Judge Bans Meta Glasses Effective Immediately in the Netherlands](https://www.thefirewall.eu/en/articles/offlimits-en-the-firewall-winnen-kort-geding-rechter-verbiedt-meta-bril-per-direct)**
+8. `[HackerNews | 502p]` **[Jensen Huang says Nvidia will now be a frontier AI model company](https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda)**
+9. `[HackerNews | 434p]` **[Meta Glasses Banned in the Netherlands](https://uitspraken.rechtspraak.nl/details?id=ECLI:NL:RBAMS:2026:12602)**
+10. `[HackerNews | 61p]` **[Loyal Puli 1.5](https://loyal.ai/puli1.5)**
