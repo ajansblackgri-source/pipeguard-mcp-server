@@ -338,3 +338,23 @@ Aşağıda, canlı gündem sinyallerini inceliyor ve solo geliştirici tarafınd
 8. `[HackerNews | 502p]` **[Jensen Huang says Nvidia will now be a frontier AI model company](https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda)**
 9. `[HackerNews | 434p]` **[Meta Glasses Banned in the Netherlands](https://uitspraken.rechtspraak.nl/details?id=ECLI:NL:RBAMS:2026:12602)**
 10. `[HackerNews | 61p]` **[Loyal Puli 1.5](https://loyal.ai/puli1.5)**
+
+
+---
+
+## Radar Raporu (2026-12-25 15:29 UTC) | Kaynaklar: HN + GitHub + Reddit
+- **PipeGuard MCP Durumu:** HTTP 200 | Aktif (9921 bayt)
+
+> Not: GitHub Models kotasi veya yetkisi atlandi (API/DNS erisimi yok); coklu kaynak ozeti olusturuldu.
+
+### Coklu Kaynak B2B / MCP Sinyalleri (HN + GitHub + Reddit)
+1. `[GitHub-Trending | 1805★]` **[Sudhendra/pretrain-index: Markdown-first pre-training knowledge base & lite-graph: 354 specs, 1,450 edges, 24 frontier lab fleets, 1,104 live-verified sources, ](https://github.com/Sudhendra/pretrain-index)**
+2. `[GitHub-Trending | 304★]` **[ShuaixinHuang/sculta-rattle: Sculta is an open-source 3D modeling engine built with Rattle. AI assistants use MCP to design parametric parts, edit models, and c](https://github.com/ShuaixinHuang/sculta-rattle)**
+3. `[GitHub-Trending | 269★]` **[masonzhou848/agno-agents: Agno Agents is a multi-agent framework for building and running AI agent teams. Includes agent orchestration, tool and memory manageme](https://github.com/masonzhou848/agno-agents)**
+4. `[GitHub-Trending | 268★]` **[cachekernel2/openai-agents-sdk: OpenAI Agents SDK is a developer framework that orchestrates LLM agents, tools, and multi-agent handoffs in Python applications.](https://github.com/cachekernel2/openai-agents-sdk)**
+5. `[GitHub-Trending | 267★]` **[Celiknaledi1987/phidata: Phidata is a Python framework for building AI agents with memory and knowledge, used by developers to wire tools and models together an](https://github.com/Celiknaledi1987/phidata)**
+6. `[HackerNews | 18p]` **[France suspends online fine payments after ANSSI confirms compromise](https://hol.org/blog/france-antai-amendes-fine-payment-suspended)**
+7. `[HackerNews | 224p]` **[The Grug Brained Developer](https://grugbrain.dev/)**
+8. `[HackerNews | 51p]` **[Found a backdoor on my NixOS laptop](https://discourse.nixos.org/t/found-a-backdoor-on-my-nixos-laptop-disguised-as-a-nix-update-service/80793)**
+9. `[HackerNews | 117p]` **[Ruby 4.1.0 Released](https://www.ruby-lang.org/en/news/2026/12/25/ruby-4-1-0-released/)**
+10. `[HackerNews | 110p]` **[KFC Japan breach exposes up to 17.45M app accounts](https://japan.kfc.co.jp/news_release/8208)**
