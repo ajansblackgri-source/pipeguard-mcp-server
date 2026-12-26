@@ -358,3 +358,23 @@ Aşağıda, canlı gündem sinyallerini inceliyor ve solo geliştirici tarafınd
 8. `[HackerNews | 51p]` **[Found a backdoor on my NixOS laptop](https://discourse.nixos.org/t/found-a-backdoor-on-my-nixos-laptop-disguised-as-a-nix-update-service/80793)**
 9. `[HackerNews | 117p]` **[Ruby 4.1.0 Released](https://www.ruby-lang.org/en/news/2026/12/25/ruby-4-1-0-released/)**
 10. `[HackerNews | 110p]` **[KFC Japan breach exposes up to 17.45M app accounts](https://japan.kfc.co.jp/news_release/8208)**
+
+
+---
+
+## Radar Raporu (2026-12-26 14:42 UTC) | Kaynaklar: HN + GitHub + Reddit
+- **PipeGuard MCP Durumu:** HTTP 200 | Aktif (11445 bayt)
+
+> Not: GitHub Models kotasi veya yetkisi atlandi (API/DNS erisimi yok); coklu kaynak ozeti olusturuldu.
+
+### Coklu Kaynak B2B / MCP Sinyalleri (HN + GitHub + Reddit)
+1. `[GitHub-Trending | 1375★]` **[context-dot-dev/blood-browser: A headless browser written from scratch in Blood: HTML, Markdown, screenshots, Playwright, Puppeteer, Selenium and MCP in one fil](https://github.com/context-dot-dev/blood-browser)**
+2. `[GitHub-Trending | 360★]` **[Jtarasov78/baml-boundary: Baml Boundary; digital rights and policy boundary tool for the Windows desktop; license boundary mapping, entitlement checks and audit](https://github.com/Jtarasov78/baml-boundary)**
+3. `[GitHub-Trending | 357★]` **[cachekernel2/openai-agents-sdk: OpenAI Agents SDK is a developer framework that orchestrates LLM agents, tools, and multi-agent handoffs in Python applications.](https://github.com/cachekernel2/openai-agents-sdk)**
+4. `[GitHub-Trending | 352★]` **[masonzhou848/agno-agents: Agno Agents is a multi-agent framework for building and running AI agent teams. Includes agent orchestration, tool and memory manageme](https://github.com/masonzhou848/agno-agents)**
+5. `[GitHub-Trending | 352★]` **[alekseevgrigory/mcp-inspector: Mcp Inspector is a debugging tool that connects to MCP servers and shows the tools and resources each one exposes.](https://github.com/alekseevgrigory/mcp-inspector)**
+6. `[HackerNews | 95p]` **[Simpler, Faster, Alternative to Nix](https://namios.dev/#)**
+7. `[HackerNews | 129p]` **[Show HN: Touch screens for Home Assistant – esphome / lvgl](https://github.com/MaxGramser/homeassistant_espscreen)**
+8. `[HackerNews | 92p]` **[Lost our home in Georgia to eminent domain for a data center](https://twitter.com/Ansleysgarden/status/2135831753877016946)**
+9. `[HackerNews | 1276p]` **[Freenet 1.0](https://freenet.org/about/news/freenet-1-0/)**
+10. `[HackerNews | 18p]` **[Ask HN: Why are phone networks not compromised yet?](https://news.ycombinator.com/item?id=51061126)**
