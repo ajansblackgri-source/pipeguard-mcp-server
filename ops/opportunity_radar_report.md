@@ -378,3 +378,23 @@ Aşağıda, canlı gündem sinyallerini inceliyor ve solo geliştirici tarafınd
 8. `[HackerNews | 92p]` **[Lost our home in Georgia to eminent domain for a data center](https://twitter.com/Ansleysgarden/status/2135831753877016946)**
 9. `[HackerNews | 1276p]` **[Freenet 1.0](https://freenet.org/about/news/freenet-1-0/)**
 10. `[HackerNews | 18p]` **[Ask HN: Why are phone networks not compromised yet?](https://news.ycombinator.com/item?id=51061126)**
+
+
+---
+
+## Radar Raporu (2026-12-27 15:06 UTC) | Kaynaklar: HN + GitHub + Reddit
+- **PipeGuard MCP Durumu:** HTTP 200 | Aktif (11823 bayt)
+
+> Not: GitHub Models kotasi veya yetkisi atlandi (API/DNS erisimi yok); coklu kaynak ozeti olusturuldu.
+
+### Coklu Kaynak B2B / MCP Sinyalleri (HN + GitHub + Reddit)
+1. `[GitHub-Trending | 2848★]` **[context-dot-dev/blood-browser: A headless browser written from scratch in Blood: HTML, Markdown, screenshots, Playwright, Puppeteer, Selenium and MCP in one fil](https://github.com/context-dot-dev/blood-browser)**
+2. `[GitHub-Trending | 440★]` **[masonzhou848/agno-agents: Agno Agents is a multi-agent framework for building and running AI agent teams. Includes agent orchestration, tool and memory manageme](https://github.com/masonzhou848/agno-agents)**
+3. `[GitHub-Trending | 440★]` **[Jtarasov78/baml-boundary: Baml Boundary; digital rights and policy boundary tool for the Windows desktop; license boundary mapping, entitlement checks and audit](https://github.com/Jtarasov78/baml-boundary)**
+4. `[GitHub-Trending | 440★]` **[nugroho-jose/mcp-hub: Mcp Hub is a local desktop app that connects AI clients to Model Context Protocol servers and manages their tools from one window.](https://github.com/nugroho-jose/mcp-hub)**
+5. `[GitHub-Trending | 439★]` **[cachekernel2/openai-agents-sdk: OpenAI Agents SDK is a developer framework that orchestrates LLM agents, tools, and multi-agent handoffs in Python applications.](https://github.com/cachekernel2/openai-agents-sdk)**
+6. `[HackerNews | 235p]` **[New Collision Attacks on SHA-512 (37- and 38-step practical collisions)](https://eprint.iacr.org/2026/3595)**
+7. `[HackerNews | 203p]` **[Asahi Linux Progress Linux 7.4](https://asahilinux.org/2026/12/progress-report-7-4/)**
+8. `[HackerNews | 23p]` **[Tinyapps.org: catalog of <1.44MB software for Windows and Mac](https://tinyapps.org/)**
+9. `[HackerNews | 197p]` **[Dav1d 1.6.0 Concorde](https://jbkempf.com/blog/2026/dav1d-1.6.0/)**
+10. `[HackerNews | 133p]` **[I spent 4 days trying to fake a human mouse](https://sylvestre.dev/blog/human-mouse-movement)**
