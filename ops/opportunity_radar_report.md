@@ -398,3 +398,23 @@ Aşağıda, canlı gündem sinyallerini inceliyor ve solo geliştirici tarafınd
 8. `[HackerNews | 23p]` **[Tinyapps.org: catalog of <1.44MB software for Windows and Mac](https://tinyapps.org/)**
 9. `[HackerNews | 197p]` **[Dav1d 1.6.0 Concorde](https://jbkempf.com/blog/2026/dav1d-1.6.0/)**
 10. `[HackerNews | 133p]` **[I spent 4 days trying to fake a human mouse](https://sylvestre.dev/blog/human-mouse-movement)**
+
+
+---
+
+## Radar Raporu (2026-12-28 18:37 UTC) | Kaynaklar: HN + GitHub + Reddit
+- **PipeGuard MCP Durumu:** HTTP 200 | Aktif (13336 bayt)
+
+> Not: GitHub Models kotasi veya yetkisi atlandi (API/DNS erisimi yok); coklu kaynak ozeti olusturuldu.
+
+### Coklu Kaynak B2B / MCP Sinyalleri (HN + GitHub + Reddit)
+1. `[GitHub-Trending | 4103★]` **[context-dot-dev/blood-browser: A headless browser written from scratch in Blood: HTML, Markdown, screenshots, Playwright, Puppeteer, Selenium and MCP in one fil](https://github.com/context-dot-dev/blood-browser)**
+2. `[GitHub-Trending | 565★]` **[realMatthewhsu/folkbench-mcp: Folkbench MCP 服务器（MCP Server）｜在 Claude Code、Codex、Cursor 和 VS Code 中查 AI API 中转站推荐与测评。GPT、Claude、Gemini 中转站哪个好？用中转测评工具按模型查中转站排名、可用](https://github.com/realMatthewhsu/folkbench-mcp)**
+3. `[GitHub-Trending | 469★]` **[ramonw18/llama-stack: Llama Stack is a unified API layer for running open model inference and agents. Includes provider abstraction, tool calling support and ev](https://github.com/ramonw18/llama-stack)**
+4. `[GitHub-Trending | 469★]` **[crngo/mcp-cli: Mcp Cli provides a command-line client for interacting with Model Context Protocol servers on Windows, featuring a built-in server inspector and ](https://github.com/crngo/mcp-cli)**
+5. `[GitHub-Trending | 467★]` **[nugroho-jose/mcp-hub: Mcp Hub is a local desktop app that connects AI clients to Model Context Protocol servers and manages their tools from one window.](https://github.com/nugroho-jose/mcp-hub)**
+6. `[HackerNews | 128p]` **[FastAPI now supports MCP (powered by FastMCP)](https://fastapi.tiangolo.com/tutorial/mcp/)**
+7. `[HackerNews | 220p]` **[Claymation with Three.js](https://github.com/fournarin/claymation)**
+8. `[HackerNews | 83p]` **[Major breach of Ansible's official registry](https://lava.security/blog/ansible-galaxy-compromise)**
+9. `[HackerNews | 373p]` **[OpenSSH 10.7](https://www.openssh.org/releasenotes.html)**
+10. `[HackerNews | 187p]` **[A SpaceX Odyssey: Hacking the Starlink User Terminal](https://events.ccc.de/congress/2026/hub/en/event/40c3-3336-a-spacex-odyssey-hacking-the-starlink-user-terminal/)**
