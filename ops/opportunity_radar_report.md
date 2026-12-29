@@ -418,3 +418,23 @@ Aşağıda, canlı gündem sinyallerini inceliyor ve solo geliştirici tarafınd
 8. `[HackerNews | 83p]` **[Major breach of Ansible's official registry](https://lava.security/blog/ansible-galaxy-compromise)**
 9. `[HackerNews | 373p]` **[OpenSSH 10.7](https://www.openssh.org/releasenotes.html)**
 10. `[HackerNews | 187p]` **[A SpaceX Odyssey: Hacking the Starlink User Terminal](https://events.ccc.de/congress/2026/hub/en/event/40c3-3336-a-spacex-odyssey-hacking-the-starlink-user-terminal/)**
+
+
+---
+
+## Radar Raporu (2026-12-29 16:14 UTC) | Kaynaklar: HN + GitHub + Reddit
+- **PipeGuard MCP Durumu:** HTTP 200 | Aktif (13713 bayt)
+
+> Not: GitHub Models kotasi veya yetkisi atlandi (API/DNS erisimi yok); coklu kaynak ozeti olusturuldu.
+
+### Coklu Kaynak B2B / MCP Sinyalleri (HN + GitHub + Reddit)
+1. `[GitHub-Trending | 4725★]` **[context-dot-dev/blood-browser: A headless browser written from scratch in Blood: HTML, Markdown, screenshots, Playwright, Puppeteer, Selenium and MCP in one fil](https://github.com/context-dot-dev/blood-browser)**
+2. `[GitHub-Trending | 1979★]` **[andrew-babo/gflow4ai: GFlow for AI Agents — a free, open-source Windows studio that lets Claude, ChatGPT, Cursor or any MCP/REST agent create images and videos ](https://github.com/andrew-babo/gflow4ai)**
+3. `[GitHub-Trending | 348★]` **[abedelez/assemblium: A full modern web & AI-agent browser in < 1 MB of pure x86-64 NASM assembly (0 libc, 0 external libs): PQ TLS 1.3 + HTTP/3, H.264 Main/AAC-](https://github.com/abedelez/assemblium)**
+4. `[GitHub-Trending | 253★]` **[fastestdevalive/qotion: Self-hosted, open-source Notion alternative with databases, live co-editing and a built-in MCP server for AI agents](https://github.com/fastestdevalive/qotion)**
+5. `[GitHub-Trending | 233★]` **[EynaExp/reva: REVA — Reverse Anything. Self-hosted reverse engineering workbench with an AI analyst, a per-file sandbox and MCP toolchain.](https://github.com/EynaExp/reva)**
+6. `[HackerNews | 534p]` **[Google says attacker copied Gemini 4 Hydrogen and Carbon code](https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/)**
+7. `[HackerNews | 434p]` **[Sony updates PlayStation privacy policy with AI rules users can't opt out of](https://www.notebookcheck.net/New-PlayStation-Privacy-Policy-lets-Sony-train-AI-on-personal-data-with-no-opt-out.1488073.0.html)**
+8. `[HackerNews | 131p]` **[Claimed Lean Proofs of Langlands Reciprocity, Grand Riemann, etc.](https://github.com/constantterm/gln/tree/main)**
+9. `[HackerNews | 21p]` **[Marlin-4B, 2.6 GB model beating Mistral 24B and Gemma 12B at 115T/s](https://github.com/simeronAI/marlin)**
+10. `[HackerNews | 73p]` **[Show HN: Kanti TTS – 254KB CPU-Only, Open-Source Neural TTS Model](https://kantiai.com/)**
