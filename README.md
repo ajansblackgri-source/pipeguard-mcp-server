@@ -47,3 +47,13 @@ print("VALID RECEIPT:", json.loads(b64u_dec(p_b64)))
 - Send `Idempotency-Key` on paid `/v1/*` requests. Repeating the key within TTL returns `200 OK`, `X-Idempotency-Replayed: true`, and the original `receipt_id` without extra ledger debit.
 - Errors follow RFC 9457 (`application/problem+json`), including `ERR_AUTH_MISSING_KEY` (401) and `ERR_SCHEMA_VALIDATION` (422).
 - Receipts carry `receipt_id`, `ruleset_version`, `ruleset_pinned`, `mode`, and fragment-based `verify_url` (`https://usepipeguard.com/verify#kid=...&sha256=...`).
+
+
+## Project contact and publications
+
+For technical feedback and collaboration: [Samet Şiranlı (Samet Siranli)](https://tr.linkedin.com/in/samet-%C5%9Firanli-99941862).
+
+- [PipeGuard](https://usepipeguard.com)
+- [DEV Community articles](https://dev.to/ajansblackgrisource)
+- [Medium articles](https://medium.com/@ajansblackgri)
+- [Technical blog](docs/blog/INDEX.md)
