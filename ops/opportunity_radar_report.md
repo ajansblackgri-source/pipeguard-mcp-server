@@ -458,3 +458,23 @@ Aşağıda, canlı gündem sinyallerini inceliyor ve solo geliştirici tarafınd
 8. `[HackerNews | 741p]` **[Ask HN: Is requiring Full Disk Access for a coding test normal now?](https://news.ycombinator.com/item?id=51090202)**
 9. `[HackerNews | 47p]` **[Fingerprinting the Terminally Online: Lies, Damned Lies, and Term=Xterm-256color [video]](https://media.ccc.de/v/40c3-3767-fingerprinting-the-terminally-online-lies-damned-lies-and-term-xterm-256color)**
 10. `[HackerNews | 23p]` **[Debunking the cats vs. snakes response time myth](https://reptilis.net/2026/12/29/debunking-the-cats-vs-snakes-response-time-myth/)**
+
+
+---
+
+## Radar Raporu (2026-12-31 16:00 UTC) | Kaynaklar: HN + GitHub + Reddit
+- **PipeGuard MCP Durumu:** HTTP 200 | Aktif (16753 bayt)
+
+> Not: GitHub Models kotasi veya yetkisi atlandi (API/DNS erisimi yok); coklu kaynak ozeti olusturuldu.
+
+### Coklu Kaynak B2B / MCP Sinyalleri (HN + GitHub + Reddit)
+1. `[GitHub-Trending | 5794★]` **[context-dot-dev/blood-browser: A headless browser written from scratch in Blood: HTML, Markdown, screenshots, Playwright, Puppeteer, Selenium and MCP in one fil](https://github.com/context-dot-dev/blood-browser)**
+2. `[GitHub-Trending | 2152★]` **[andrew-babo/gflow4ai: GFlow for AI Agents — a free, open-source Windows studio that lets Claude, ChatGPT, Cursor or any MCP/REST agent create images and videos ](https://github.com/andrew-babo/gflow4ai)**
+3. `[GitHub-Trending | 556★]` **[anomalyco/bleed: A design tool in your browser. Layout, photo editing, live shaders, and code on one canvas, for people and agents. Free, no account.](https://github.com/anomalyco/bleed)**
+4. `[GitHub-Trending | 463★]` **[abedelez/assemblium: A full modern web & AI-agent browser in < 1 MB of pure x86-64 NASM assembly (0 libc, 0 external libs): PQ TLS 1.3 + HTTP/3, H.264 Main/AAC-](https://github.com/abedelez/assemblium)**
+5. `[GitHub-Trending | 461★]` **[lusor-ai/phone-cli: Control real iPhones (iOS 27+, zero Xcode) and Androids from the command line or MCP.](https://github.com/lusor-ai/phone-cli)**
+6. `[HackerNews | 249p]` **[ChatGPT Desktop uploads local code with training and analytics off](https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass)**
+7. `[HackerNews | 968p]` **[Claude Sift Beacon Evidence](https://github.com/DavidBellamy/claude-sift-beacon-evidence)**
+8. `[HackerNews | 68p]` **["Good Enough" Local Inference on Mac](https://wwws.nightwatchcybersecurity.com/2026/12/31/good-enough-local-inference-on-mac/)**
+9. `[HackerNews | 26p]` **[Niri 26.12 Released](https://lwn.net/Articles/1117144/)**
+10. `[HackerNews | 120p]` **[Performance Prompts](https://www.brendangregg.com/blog//2026-12-29/performance-prompts.html)**
