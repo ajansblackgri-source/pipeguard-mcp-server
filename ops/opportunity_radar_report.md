@@ -478,3 +478,23 @@ Aşağıda, canlı gündem sinyallerini inceliyor ve solo geliştirici tarafınd
 8. `[HackerNews | 68p]` **["Good Enough" Local Inference on Mac](https://wwws.nightwatchcybersecurity.com/2026/12/31/good-enough-local-inference-on-mac/)**
 9. `[HackerNews | 26p]` **[Niri 26.12 Released](https://lwn.net/Articles/1117144/)**
 10. `[HackerNews | 120p]` **[Performance Prompts](https://www.brendangregg.com/blog//2026-12-29/performance-prompts.html)**
+
+
+---
+
+## Radar Raporu (2027-01-01 16:23 UTC) | Kaynaklar: HN + GitHub + Reddit
+- **PipeGuard MCP Durumu:** HTTP 200 | Aktif (18681 bayt)
+
+> Not: GitHub Models kotasi veya yetkisi atlandi (API/DNS erisimi yok); coklu kaynak ozeti olusturuldu.
+
+### Coklu Kaynak B2B / MCP Sinyalleri (HN + GitHub + Reddit)
+1. `[GitHub-Trending | 2170★]` **[andrew-babo/gflow4ai: GFlow for AI Agents — a free, open-source Windows studio that lets Claude, ChatGPT, Cursor or any MCP/REST agent create images and videos ](https://github.com/andrew-babo/gflow4ai)**
+2. `[GitHub-Trending | 1790★]` **[anomalyco/bleed: A design tool in your browser. Layout, photo editing, live shaders, and code on one canvas, for people and agents. Free, no account.](https://github.com/anomalyco/bleed)**
+3. `[GitHub-Trending | 577★]` **[abedelez/assemblium: A full modern web & AI-agent browser in < 1 MB of pure x86-64 NASM assembly (0 libc, 0 external libs): PQ TLS 1.3 + HTTP/3, H.264 Main/AAC-](https://github.com/abedelez/assemblium)**
+4. `[GitHub-Trending | 497★]` **[lusor-ai/blood-phone: Pure-Blood mobile phone CLI and stdio MCP server (1.5 MB single binary, ~1 ms cold start, zero deps). For zero-Xcode iOS 27+ see lusor-ai/](https://github.com/lusor-ai/blood-phone)**
+5. `[GitHub-Trending | 446★]` **[marcohildebrandmh-ops/booca-all-sports: Free 3D compendium of human movement: one muscle figure, man or woman, 414 sports, 1,928 motions. See which muscle works](https://github.com/marcohildebrandmh-ops/booca-all-sports)**
+6. `[HackerNews | 105p]` **[Silicon Valley's Obsession with AI Looks a Lot Like Religion (2024)](https://thereader.mitpress.mit.edu/silicon-valleys-obsession-with-ai-looks-a-lot-like-religion/)**
+7. `[HackerNews | 429p]` **[localhost has automatic subdomains](https://charemza.name/blog/posts/development/tips/subdomains-of-localhost/)**
+8. `[HackerNews | 44p]` **[The frustrations of Show HN in the AI age](https://timjansen.id/p/feed/post/21)**
+9. `[HackerNews | 873p]` **[Codex Desktop sends raw Git diffs to analytics with analytics disabled](https://github.com/openai/codex/issues/71902)**
+10. `[HackerNews | 33p]` **[Public Domain Day 2027 in Literature](https://standardebooks.org/blog/public-domain-day-2027)**
